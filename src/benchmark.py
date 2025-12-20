@@ -4,7 +4,6 @@ import json
 import time
 import tracemalloc
 from dataclasses import dataclass, asdict
-from pathlib import Path
 from typing import Any
 
 import polars as pl

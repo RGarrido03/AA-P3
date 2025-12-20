@@ -118,12 +118,9 @@ def top_k_precision_recall(
     true_positives = len(exact_items & estimated_items)
 
     # Precision: TP / (TP + FP) = TP / |estimated|
-    precision = (
-        true_positives / len(estimated_items) if estimated_items else 0.0
-    )
+    precision = true_positives / len(estimated_items) if estimated_items else 0.0
 
     # Recall: TP / (TP + FN) = TP / |exact|
     recall = true_positives / len(exact_items)
 
     return {"precision": precision, "recall": recall}
-

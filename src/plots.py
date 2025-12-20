@@ -1,13 +1,10 @@
 """Plotting module for visualizing benchmark results."""
 
-import json
 from pathlib import Path
 from typing import Any
 
 import matplotlib.pyplot as plt
-import numpy as np
 import polars as pl
-from matplotlib.figure import Figure
 
 from src.benchmark import load_results_json
 
