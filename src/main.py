@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
-
+import polars as pl
 from src.benchmark import (
     run_benchmark,
     run_multiple_benchmarks,
