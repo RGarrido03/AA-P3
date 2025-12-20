@@ -1,9 +1,9 @@
 """Data loading utilities for processing CSV files."""
 
-import pandas as pd
+import polars as pl
 
 
-def load_data(file_path: str) -> list[str]:
+def load_data(file_path: str) -> list[int]:
     """Load CSV file and extract release_year column.
 
     Args:
@@ -17,7 +17,7 @@ def load_data(file_path: str) -> list[str]:
         ValueError: If the file cannot be parsed or release_year column is missing
     """
     try:
-        df = pd.read_csv(file_path)
+        df = pl.read_csv(file_path)
     except FileNotFoundError:
         raise FileNotFoundError(f"File not found: {file_path}")
     except Exception as e:
@@ -26,11 +26,4 @@ def load_data(file_path: str) -> list[str]:
     if "release_year" not in df.columns:
         raise ValueError("Column 'release_year' not found in CSV file")
 
-    # Extract release_year column, convert to string, and filter out NaN/null values
-    years = df["release_year"].astype(str).dropna().tolist()
-
-    # Filter out empty strings and "nan" strings
-    years = [year for year in years if year and year.lower() != "nan"]
-
-    return years
-
+    return df["release_year"].cast(pl.UInt16).drop_nulls().drop_nans().to_list()

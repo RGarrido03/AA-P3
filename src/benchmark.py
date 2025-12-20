@@ -7,7 +7,7 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
+import polars as pl
 
 from src.counters.base import BaseCounter
 from src.counters.exact import ExactCounter
@@ -34,7 +34,7 @@ class BenchmarkResult:
 
 def run_benchmark(
     counter: BaseCounter,
-    items: list[str],
+    items: list[int],
     counter_type: str,
     iteration: int = 0,
     exact_counter: ExactCounter | None = None,
@@ -109,7 +109,7 @@ def run_benchmark(
 
 def run_multiple_benchmarks(
     counter_class: type[BaseCounter],
-    items: list[str],
+    items: list[int],
     counter_type: str,
     iterations: int,
     exact_counter: ExactCounter | None = None,
@@ -194,24 +194,12 @@ def save_results_csv(results: list[BenchmarkResult], file_path: str) -> None:
 
         # Add error metrics if available
         if result.error_metrics:
-            row["mean_absolute_error"] = result.error_metrics.get(
-                "mean_absolute_error", None
-            )
-            row["max_absolute_error"] = result.error_metrics.get(
-                "max_absolute_error", None
-            )
-            row["min_absolute_error"] = result.error_metrics.get(
-                "min_absolute_error", None
-            )
-            row["mean_relative_error"] = result.error_metrics.get(
-                "mean_relative_error", None
-            )
-            row["max_relative_error"] = result.error_metrics.get(
-                "max_relative_error", None
-            )
-            row["min_relative_error"] = result.error_metrics.get(
-                "min_relative_error", None
-            )
+            row["mean_absolute_error"] = result.error_metrics.get("mean_absolute_error", None)
+            row["max_absolute_error"] = result.error_metrics.get("max_absolute_error", None)
+            row["min_absolute_error"] = result.error_metrics.get("min_absolute_error", None)
+            row["mean_relative_error"] = result.error_metrics.get("mean_relative_error", None)
+            row["max_relative_error"] = result.error_metrics.get("max_relative_error", None)
+            row["min_relative_error"] = result.error_metrics.get("min_relative_error", None)
 
         # Add top-K metrics if available
         if result.top_k_metrics:
@@ -220,8 +208,8 @@ def save_results_csv(results: list[BenchmarkResult], file_path: str) -> None:
 
         rows.append(row)
 
-    df = pd.DataFrame(rows)
-    df.to_csv(file_path, index=False)
+    df = pl.DataFrame(rows)
+    df.write_csv(file_path)
 
 
 def load_results_json(file_path: str) -> list[dict[str, Any]]:
@@ -235,4 +223,3 @@ def load_results_json(file_path: str) -> list[dict[str, Any]]:
     """
     with open(file_path, "r") as f:
         return json.load(f)
-

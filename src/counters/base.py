@@ -5,7 +5,7 @@ class BaseCounter(ABC):
     """Abstract base class for all counter implementations."""
 
     @abstractmethod
-    def update(self, item: str) -> None:
+    def update(self, item: int) -> None:
         """Process a single item and update the counter.
 
         Args:
@@ -14,7 +14,7 @@ class BaseCounter(ABC):
         pass
 
     @abstractmethod
-    def get_count(self, item: str) -> int | float:
+    def get_count(self, item: int) -> int | float:
         """Get the count or estimate for a specific item.
 
         Args:
@@ -26,7 +26,7 @@ class BaseCounter(ABC):
         pass
 
     @abstractmethod
-    def get_all_counts(self) -> dict[str, int | float]:
+    def get_all_counts(self) -> dict[int, int | float]:
         """Get all tracked counts.
 
         Returns:
@@ -40,7 +40,7 @@ class BaseCounter(ABC):
         pass
 
     @abstractmethod
-    def get_top_k(self, k: int) -> list[tuple[str, int | float]]:
+    def get_top_k(self, k: int) -> list[tuple[int, int | float]]:
         """Get the top K items by count/estimate.
 
         Args:

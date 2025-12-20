@@ -18,11 +18,11 @@ class SpaceSavingCounter(BaseCounter):
             raise ValueError("k must be positive")
         self._k = k
         # Dictionary mapping items to their counts
-        self._counts: dict[str, int] = {}
+        self._counts: dict[int, int] = {}
         # Total number of items processed
         self._total_items = 0
 
-    def _find_min_item(self) -> tuple[str, int] | None:
+    def _find_min_item(self) -> tuple[int, int] | None:
         """Find the item with minimum count.
 
         Returns:
@@ -32,7 +32,7 @@ class SpaceSavingCounter(BaseCounter):
             return None
         return min(self._counts.items(), key=lambda x: x[1])
 
-    def update(self, item: str) -> None:
+    def update(self, item: int) -> None:
         """Process a single item using the Space-Saving algorithm.
 
         Args:
@@ -56,7 +56,7 @@ class SpaceSavingCounter(BaseCounter):
                 # Add new item with count = min_count + 1
                 self._counts[item] = min_count + 1
 
-    def get_count(self, item: str) -> int:
+    def get_count(self, item: int) -> int:
         """Get the estimated count for an item.
 
         Args:
@@ -67,7 +67,7 @@ class SpaceSavingCounter(BaseCounter):
         """
         return self._counts.get(item, 0)
 
-    def get_all_counts(self) -> dict[str, int]:
+    def get_all_counts(self) -> dict[int, int]:
         """Get all tracked counts.
 
         Returns:
@@ -80,7 +80,7 @@ class SpaceSavingCounter(BaseCounter):
         self._counts.clear()
         self._total_items = 0
 
-    def get_top_k(self, k: int) -> list[tuple[str, int]]:
+    def get_top_k(self, k: int) -> list[tuple[int, int]]:
         """Get the top K items by estimated count.
 
         Args:

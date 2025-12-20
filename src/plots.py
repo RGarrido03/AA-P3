@@ -6,7 +6,7 @@ from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
+import polars as pl
 from matplotlib.figure import Figure
 
 from src.benchmark import load_results_json
@@ -28,9 +28,7 @@ def plot_error_distribution(
 
     for result in results:
         if result.get("error_metrics"):
-            error_key = (
-                "absolute_errors" if error_type == "absolute" else "relative_errors"
-            )
+            error_key = "absolute_errors" if error_type == "absolute" else "relative_errors"
             error_list = result["error_metrics"].get(error_key, [])
             errors.extend(error_list)
 
@@ -72,9 +70,9 @@ def plot_frequency_comparison(
         return
 
     # Sort by exact count and take top items
-    sorted_items = sorted(
-        common_items, key=lambda x: exact_counts.get(x, 0), reverse=True
-    )[:max_items]
+    sorted_items = sorted(common_items, key=lambda x: exact_counts.get(x, 0), reverse=True)[
+        :max_items
+    ]
 
     exact_values = [exact_counts[item] for item in sorted_items]
     estimated_values = [estimated_counts[item] for item in sorted_items]
@@ -182,9 +180,7 @@ def plot_performance_metrics(
         patch.set_facecolor("lightblue")
         patch.set_alpha(0.7)
 
-    ylabel = (
-        "Runtime (seconds)" if metric == "runtime" else "Memory Peak (MB)"
-    )
+    ylabel = "Runtime (seconds)" if metric == "runtime" else "Memory Peak (MB)"
     ax.set_ylabel(ylabel)
     ax.set_title(f"{metric.capitalize()} Performance Comparison")
     ax.grid(True, alpha=0.3, axis="y")
@@ -225,28 +221,24 @@ def plot_error_statistics(
         print("No error statistics found in results")
         return
 
-    df = pd.DataFrame(stats_data)
+    df = pl.DataFrame(stats_data)
 
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14, 10))
 
     # Mean absolute error
-    df.groupby("counter_type")["mean_abs_error"].mean().plot(
-        kind="bar", ax=ax1, color="skyblue"
-    )
+    df.group_by("counter_type")["mean_abs_error"].mean().plot(kind="bar", ax=ax1, color="skyblue")
     ax1.set_ylabel("Mean Absolute Error")
     ax1.set_title("Mean Absolute Error by Counter Type")
     ax1.tick_params(axis="x", rotation=45)
 
     # Max absolute error
-    df.groupby("counter_type")["max_abs_error"].mean().plot(
-        kind="bar", ax=ax2, color="lightcoral"
-    )
+    df.group_by("counter_type")["max_abs_error"].mean().plot(kind="bar", ax=ax2, color="lightcoral")
     ax2.set_ylabel("Max Absolute Error")
     ax2.set_title("Max Absolute Error by Counter Type")
     ax2.tick_params(axis="x", rotation=45)
 
     # Mean relative error
-    df.groupby("counter_type")["mean_rel_error"].mean().plot(
+    df.group_by("counter_type")["mean_rel_error"].mean().plot(
         kind="bar", ax=ax3, color="lightgreen"
     )
     ax3.set_ylabel("Mean Relative Error")
@@ -254,9 +246,7 @@ def plot_error_statistics(
     ax3.tick_params(axis="x", rotation=45)
 
     # Max relative error
-    df.groupby("counter_type")["max_rel_error"].mean().plot(
-        kind="bar", ax=ax4, color="plum"
-    )
+    df.group_by("counter_type")["max_rel_error"].mean().plot(kind="bar", ax=ax4, color="plum")
     ax4.set_ylabel("Max Relative Error")
     ax4.set_title("Max Relative Error by Counter Type")
     ax4.tick_params(axis="x", rotation=45)
@@ -315,4 +305,3 @@ def generate_all_plots(
     plot_error_statistics(results, str(output_path / f"error_statistics.{plot_format}"))
 
     print(f"All plots saved to {output_dir}")
-

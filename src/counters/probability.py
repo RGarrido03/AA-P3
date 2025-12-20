@@ -17,11 +17,11 @@ class ProbabilityCounter(BaseCounter):
         """
         self._probability = probability
         self._scale_factor = 1.0 / probability
-        self._counts: dict[str, int] = {}
+        self._counts: dict[int, int] = {}
         if seed is not None:
             random.seed(seed)
 
-    def update(self, item: str) -> None:
+    def update(self, item: int) -> None:
         """Increment the count with probability p.
 
         Args:
@@ -30,7 +30,7 @@ class ProbabilityCounter(BaseCounter):
         if random.random() < self._probability:
             self._counts[item] = self._counts.get(item, 0) + 1
 
-    def get_count(self, item: str) -> float:
+    def get_count(self, item: int) -> float:
         """Get the estimated count for an item (scaled by 1/p).
 
         Args:
@@ -42,7 +42,7 @@ class ProbabilityCounter(BaseCounter):
         raw_count = self._counts.get(item, 0)
         return raw_count * self._scale_factor
 
-    def get_all_counts(self) -> dict[str, float]:
+    def get_all_counts(self) -> dict[int, float]:
         """Get all tracked counts (scaled estimates).
 
         Returns:
@@ -54,7 +54,7 @@ class ProbabilityCounter(BaseCounter):
         """Reset the counter, clearing all counts."""
         self._counts.clear()
 
-    def get_top_k(self, k: int) -> list[tuple[str, float]]:
+    def get_top_k(self, k: int) -> list[tuple[int, float]]:
         """Get the top K items by estimated count.
 
         Args:

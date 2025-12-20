@@ -6,9 +6,9 @@ class ExactCounter(BaseCounter):
 
     def __init__(self) -> None:
         """Initialize an empty exact counter."""
-        self._counts: dict[str, int] = {}
+        self._counts: dict[int, int] = {}
 
-    def update(self, item: str) -> None:
+    def update(self, item: int) -> None:
         """Increment the count for the given item.
 
         Args:
@@ -16,7 +16,7 @@ class ExactCounter(BaseCounter):
         """
         self._counts[item] = self._counts.get(item, 0) + 1
 
-    def get_count(self, item: str) -> int:
+    def get_count(self, item: int) -> int:
         """Get the exact count for an item.
 
         Args:
@@ -27,7 +27,7 @@ class ExactCounter(BaseCounter):
         """
         return self._counts.get(item, 0)
 
-    def get_all_counts(self) -> dict[str, int]:
+    def get_all_counts(self) -> dict[int, int]:
         """Get all tracked counts.
 
         Returns:
@@ -39,7 +39,7 @@ class ExactCounter(BaseCounter):
         """Reset the counter, clearing all counts."""
         self._counts.clear()
 
-    def get_top_k(self, k: int) -> list[tuple[str, int]]:
+    def get_top_k(self, k: int) -> list[tuple[int, int]]:
         """Get the top K items by count.
 
         Args:
