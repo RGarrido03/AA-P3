@@ -1,0 +1,39 @@
+[project]
+name = "aa-project-3"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ruff>=0.14.1",
+    "ty>=0.0.1a23",
+    "typer>=0.20.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.2.0",
+    "orjson>=3.11.4",
+    "dataclass-wizard>=0.35.1",
+    "pandas>=2.0.0",
+    "polars>=1.36.1",
+]
+
+[project.scripts]
+cli = "src.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.1",
+]
