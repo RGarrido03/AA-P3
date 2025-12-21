@@ -6,11 +6,11 @@ from typing import Any
 import matplotlib.pyplot as plt
 import polars as pl
 
-from src.benchmark import load_results_json
+from src.benchmark import BenchmarkResult, load_results_json
 
 
 def plot_error_distribution(
-    results: list[dict[str, Any]],
+    results: list[BenchmarkResult],
     output_path: str,
     error_type: str = "absolute",
 ) -> None:
@@ -24,9 +24,9 @@ def plot_error_distribution(
     errors: list[float] = []
 
     for result in results:
-        if result.get("error_metrics"):
+        if result.error_metrics:
             error_key = "absolute_errors" if error_type == "absolute" else "relative_errors"
-            error_list = result["error_metrics"].get(error_key, [])
+            error_list = result.error_metrics.get(error_key, [])
             errors.extend(error_list)
 
     if not errors:
@@ -136,7 +136,7 @@ def plot_top_k_comparison(
 
 
 def plot_performance_metrics(
-    results: list[dict[str, Any]],
+    results: list[BenchmarkResult],
     output_path: str,
     metric: str = "runtime",
 ) -> None:
@@ -151,11 +151,11 @@ def plot_performance_metrics(
     counter_types: dict[str, list[float]] = {}
 
     for result in results:
-        counter_type = result.get("counter_type", "unknown")
+        counter_type = result.counter_type
         if metric == "runtime":
-            value = result.get("runtime_seconds")
+            value = result.runtime_seconds
         elif metric == "memory":
-            value = result.get("memory_peak_mb")
+            value = result.memory_peak_mb
         else:
             continue
 
@@ -189,7 +189,7 @@ def plot_performance_metrics(
 
 
 def plot_error_statistics(
-    results: list[dict[str, Any]],
+    results: list[BenchmarkResult],
     output_path: str,
 ) -> None:
     """Plot summary statistics of errors.
@@ -202,11 +202,11 @@ def plot_error_statistics(
     stats_data: list[dict[str, Any]] = []
 
     for result in results:
-        if result.get("error_metrics"):
-            error_metrics = result["error_metrics"]
+        if result.error_metrics:
+            error_metrics = result.error_metrics
             stats_data.append(
                 {
-                    "counter_type": result.get("counter_type", "unknown"),
+                    "counter_type": result.counter_type,
                     "mean_abs_error": error_metrics.get("mean_absolute_error", 0),
                     "max_abs_error": error_metrics.get("max_absolute_error", 0),
                     "mean_rel_error": error_metrics.get("mean_relative_error", 0),
@@ -223,27 +223,25 @@ def plot_error_statistics(
     fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2, figsize=(14, 10))
 
     # Mean absolute error
-    df.group_by("counter_type")["mean_abs_error"].mean().plot(kind="bar", ax=ax1, color="skyblue")
+    ax1.bar(df["counter_type"], df["mean_abs_error"], color="skyblue")
     ax1.set_ylabel("Mean Absolute Error")
     ax1.set_title("Mean Absolute Error by Counter Type")
     ax1.tick_params(axis="x", rotation=45)
 
     # Max absolute error
-    df.group_by("counter_type")["max_abs_error"].mean().plot(kind="bar", ax=ax2, color="lightcoral")
+    ax2.bar(df["counter_type"], df["max_abs_error"], color="lightcoral")
     ax2.set_ylabel("Max Absolute Error")
     ax2.set_title("Max Absolute Error by Counter Type")
     ax2.tick_params(axis="x", rotation=45)
 
     # Mean relative error
-    df.group_by("counter_type")["mean_rel_error"].mean().plot(
-        kind="bar", ax=ax3, color="lightgreen"
-    )
+    ax3.bar(df["counter_type"], df["mean_rel_error"], color="lightgreen")
     ax3.set_ylabel("Mean Relative Error")
     ax3.set_title("Mean Relative Error by Counter Type")
     ax3.tick_params(axis="x", rotation=45)
 
     # Max relative error
-    df.group_by("counter_type")["max_rel_error"].mean().plot(kind="bar", ax=ax4, color="plum")
+    ax4.bar(df["counter_type"], df["max_rel_error"], color="plum")
     ax4.set_ylabel("Max Relative Error")
     ax4.set_title("Max Relative Error by Counter Type")
     ax4.tick_params(axis="x", rotation=45)
@@ -277,28 +275,28 @@ def generate_all_plots(
     # Error distributions
     plot_error_distribution(
         results,
-        str(output_path / f"error_distribution_absolute.{plot_format}"),
+        output_path / f"error_distribution_absolute.{plot_format}",
         error_type="absolute",
     )
     plot_error_distribution(
         results,
-        str(output_path / f"error_distribution_relative.{plot_format}"),
+        output_path / f"error_distribution_relative.{plot_format}",
         error_type="relative",
     )
 
     # Performance metrics
     plot_performance_metrics(
         results,
-        str(output_path / f"performance_runtime.{plot_format}"),
+        output_path / f"performance_runtime.{plot_format}",
         metric="runtime",
     )
     plot_performance_metrics(
         results,
-        str(output_path / f"performance_memory.{plot_format}"),
+        output_path / f"performance_memory.{plot_format}",
         metric="memory",
     )
 
     # Error statistics
-    plot_error_statistics(results, str(output_path / f"error_statistics.{plot_format}"))
+    plot_error_statistics(results, output_path / f"error_statistics.{plot_format}")
 
     print(f"All plots saved to {output_dir}")

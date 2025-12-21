@@ -1,12 +1,13 @@
 """Benchmarking system for counter performance evaluation."""
 
-import json
+from pathlib import Path
 import time
 import tracemalloc
 from dataclasses import dataclass, asdict
 from typing import Any
 
 import polars as pl
+import orjson
 
 from src.counters.base import BaseCounter
 from src.counters.exact import ExactCounter
@@ -155,7 +156,7 @@ def run_multiple_benchmarks(
     return results
 
 
-def save_results_json(results: list[BenchmarkResult], file_path: str) -> None:
+def save_results_json(results: list[BenchmarkResult], file_path: Path) -> None:
     """Save benchmark results to JSON file.
 
     Args:
@@ -165,11 +166,11 @@ def save_results_json(results: list[BenchmarkResult], file_path: str) -> None:
     # Convert to list of dicts, handling nested structures
     data = [asdict(result) for result in results]
 
-    with open(file_path, "w") as f:
-        json.dump(data, f, indent=2)
+    with file_path.open("wb") as f:
+        f.write(orjson.dumps(data))
 
 
-def save_results_csv(results: list[BenchmarkResult], file_path: str) -> None:
+def save_results_csv(results: list[BenchmarkResult], file_path: Path) -> None:
     """Save benchmark results to CSV file.
 
     Args:
@@ -211,14 +212,14 @@ def save_results_csv(results: list[BenchmarkResult], file_path: str) -> None:
     df.write_csv(file_path)
 
 
-def load_results_json(file_path: str) -> list[dict[str, Any]]:
+def load_results_json(file_path: Path) -> list[BenchmarkResult]:
     """Load benchmark results from JSON file.
 
     Args:
         file_path: Path to JSON file
 
     Returns:
-        List of result dictionaries
+        List of BenchmarkResult objects
     """
-    with open(file_path, "r") as f:
-        return json.load(f)
+    with file_path.open("rb") as f:
+        return [BenchmarkResult(**result) for result in orjson.loads(f.read())]

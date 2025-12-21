@@ -13,6 +13,7 @@ dependencies = [
     "orjson>=3.11.4",
     "dataclass-wizard>=0.35.1",
     "polars>=1.36.1",
+    "altair>=6.0.0",
 ]
 
 [project.scripts]
