@@ -43,18 +43,23 @@ class SpaceSavingCounter(BaseCounter):
         if item in self._counts:
             # Item is already tracked, increment its count
             self._counts[item] += 1
-        elif len(self._counts) < self._k:
+            return
+
+        if len(self._counts) < self._k:
             # Space available, add new item
             self._counts[item] = 1
-        else:
-            # Full, replace item with minimum count
-            min_result = self._find_min_item()
-            if min_result is not None:
-                min_item, min_count = min_result
-                # Remove the old item
-                del self._counts[min_item]
-                # Add new item with count = min_count + 1
-                self._counts[item] = min_count + 1
+            return
+
+        # Full, replace item with minimum count
+        min_result = self._find_min_item()
+        if min_result is None:
+            return
+
+        min_item, min_count = min_result
+        # Remove the old item
+        del self._counts[min_item]
+        # Add new item with count = min_count + 1
+        self._counts[item] = min_count + 1
 
     def get_count(self, item: int) -> int:
         """Get the estimated count for an item.
