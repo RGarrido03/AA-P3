@@ -1,0 +1,96 @@
+\section{Problem Definition}
+\label{sec:problem-revised}
+
+\subsection{The Frequent Items Problem}
+
+The frequent items problem, also known as the heavy hitters problem, is defined as follows. Given a data stream $S = \langle s_1, s_2, \ldots, s_n \rangle$ of $n$ items drawn from a universe $\mathcal{U}$, we wish to identify items that appear frequently and estimate their occurrence counts.
+
+Formally, let $f_i$ denote the true frequency (count) of item $i \in \mathcal{U}$ in the stream $S$. The exact frequency counting problem requires computing $f_i$ for all items $i$ that appear at least once in $S$. The frequent items problem with threshold $\phi \in (0, 1)$ asks to identify all items $i$ such that $f_i \geq \phi \cdot n$.
+
+For approximate solutions, we allow algorithms to report estimated frequencies $\hat{f}_i$ with bounded error. A common guarantee is the $\varepsilon$-approximation: for all items $i$, the estimate $\hat{f}_i$ satisfies:
+\begin{equation}
+    f_i - \varepsilon \cdot n \leq \hat{f}_i \leq f_i + \varepsilon \cdot n
+\end{equation}
+where $\varepsilon$ is a small positive constant controlling the error bound.
+
+The top-$k$ frequent items problem is a variant that asks to identify the $k$ items with the highest frequencies, along with their estimated counts. This formulation is particularly relevant for applications such as finding trending topics, popular products, or common network destinations.
+
+\subsection{Dataset Description}
+
+We evaluate the counting algorithms using the Amazon Prime Movies and TV Shows dataset~\cite{amazonprime}, which contains metadata about streaming content available on the Amazon Prime Video platform. The dataset consists of 9,668 entries, each representing a movie or TV show with various attributes including title, director, cast, country, release year, rating, duration, and categories.
+
+For our experiments, we focus on the \texttt{release\_year} attribute, which indicates the year each title was originally released. This attribute provides a suitable test case for frequency counting because:
+
+\begin{itemize}
+    \item It has a moderate cardinality, with years spanning from 1920 to 2021, providing approximately 100 distinct values.
+    \item The distribution is naturally skewed, with recent years containing significantly more titles than older years, reflecting the growth of content production over time.
+    \item The counts are meaningful and interpretable, allowing for intuitive analysis of the results.
+\end{itemize}
+
+Table~\ref{tab:dataset} summarizes the key characteristics of the dataset:
+
+\begin{table}[htbp]
+    \centering
+    \caption{Dataset Characteristics}
+    \label{tab:dataset}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Characteristic} & \textbf{Value} \\
+        \midrule
+        Total items ($n$) & 9,668 \\
+        Attribute analyzed & \texttt{release\_year} \\
+        Minimum year & 1920 \\
+        Maximum year & 2021 \\
+        Number of distinct years & $\approx$ 100 \\
+        Most frequent year & 2018--2021 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The frequency distribution of release years exhibits a heavy right skew, with the majority of content released in the last decade. This distribution is characteristic of many real-world datasets and provides a challenging test case for the approximate counting algorithms.
+
+\subsection{Evaluation Metrics}
+
+To comprehensively evaluate the performance of the counting algorithms, we employ several metrics measuring both accuracy and computational efficiency.
+
+\subsubsection{Error Metrics}
+
+Let $f_i$ denote the exact count of item $i$ and $\hat{f}_i$ denote the estimated count. We compute the following error metrics:
+
+\textbf{Absolute Error} measures the raw difference between estimated and true counts:
+\begin{equation}
+    \text{AbsError}_i = |\hat{f}_i - f_i|
+\end{equation}
+
+We report the mean, minimum, and maximum absolute error across all items to characterize the error distribution.
+
+\textbf{Relative Error} normalizes the error by the true count, providing a scale-independent measure:
+\begin{equation}
+    \text{RelError}_i = \frac{|\hat{f}_i - f_i|}{\max(f_i, 1)}
+\end{equation}
+
+The denominator uses $\max(f_i, 1)$ to avoid division by zero for items with zero true count (which can occur when an algorithm reports counts for items not in the ground truth).
+
+\subsubsection{Top-$k$ Metrics}
+
+For evaluating the ability to identify frequent items, we use precision and recall metrics. Let $T_k$ be the set of true top-$k$ items and $\hat{T}_k$ be the set of items reported by the algorithm as top-$k$:
+
+\textbf{Precision} measures the fraction of reported top-$k$ items that are truly in the top-$k$:
+\begin{equation}
+    \text{Precision} = \frac{|T_k \cap \hat{T}_k|}{|\hat{T}_k|}
+\end{equation}
+
+\textbf{Recall} measures the fraction of true top-$k$ items that are correctly identified:
+\begin{equation}
+    \text{Recall} = \frac{|T_k \cap \hat{T}_k|}{|T_k|}
+\end{equation}
+
+When $|\hat{T}_k| = |T_k| = k$, precision equals recall, which simplifies the interpretation of results.
+
+\subsubsection{Computational Metrics}
+
+We measure two aspects of computational efficiency:
+
+\textbf{Runtime} is measured as the wall-clock time in seconds to process all $n$ items in the stream.
+
+\textbf{Memory Usage} is measured as the peak memory consumption in megabytes (MB) during the counting process, providing insight into the space efficiency of each algorithm.

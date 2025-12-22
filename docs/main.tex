@@ -1,0 +1,61 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{lipsum}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm,algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage[english]{babel}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=BlueViolet, citecolor=blue]{hyperref}
+\usepackage{orcidlink}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+\title{Most Frequent and Less Frequent Items\\Analysis of counters in a dataset}
+
+\author{
+  \IEEEauthorblockN{\orcidlinki{Rúben Garrido}{0009-0002-1508-7885}}
+  \IEEEauthorblockA{
+    \textit{Algoritmos Avançados} \\
+    \textit{DETI, Universidade de Aveiro}\\
+    Aveiro, Portugal \\
+    \href{mailto:rubengarrido@ua.pt}{rubengarrido@ua.pt}
+  }
+}
+
+\maketitle
+
+\begin{abstract}
+Identifying frequent items in large datasets is a fundamental problem in data stream processing, with applications ranging from network traffic analysis to recommendation systems. However, exact counting methods require memory proportional to the number of unique items, which becomes prohibitive for high-volume streams. This paper presents a comparative analysis of three counting algorithms: an exact counter serving as the baseline, a fixed probability counter with $p = 1/8$ that trades accuracy for memory efficiency, and the Space-Saving algorithm designed specifically for top-$k$ identification in data streams. We evaluate these approaches using the Amazon Prime Movies and TV Shows dataset, analyzing 9,668 release year entries. Our experimental results reveal distinct characteristics: the probabilistic counter achieves a mean relative error of approximately 51\% with consistent variance across iterations, while the Space-Saving algorithm produces deterministic results with error inversely proportional to the number of maintained counters $k$. Notably, Space-Saving with $k=15$ achieves optimal precision and recall of 0.67 for top-$k$ identification, outperforming other configurations. We find that all methods maintain constant memory usage of approximately 0.37 MB, with the probabilistic counter running in 3.4 ms compared to 10-15 ms for Space-Saving. Our analysis provides practical guidelines for selecting the appropriate algorithm based on whether the application requires accurate individual counts or identification of the most frequent items.
+\end{abstract}
+
+\begin{IEEEkeywords}
+frequent items, approximate counting, Space-Saving algorithm, probabilistic counters, data streams, frequency estimation, top-$k$ queries
+\end{IEEEkeywords}
+
+\input{chapters/introduction}
+\input{chapters/problem}
+\input{chapters/algorithms/common}
+\input{chapters/methodology}
+\input{chapters/results}
+\input{chapters/discussion}
+\input{chapters/conclusion}
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}

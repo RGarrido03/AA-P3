@@ -1,0 +1,22 @@
+\begin{thebibliography}{1}
+
+\bibitem{metwally2005efficient}
+A.~Metwally, D.~Agrawal, and A.~El~Abbadi, ``Efficient computation of frequent
+  and top-k elements in data streams,'' in {\em International conference on
+  database theory}, pp.~398--412, Springer, 2005.
+
+\bibitem{cormode2010finding}
+G.~Cormode and M.~Hadjieleftheriou, ``Finding frequent items in data streams,''
+  {\em Proceedings of the VLDB Endowment}, vol.~1, no.~2, pp.~1530--1541, 2008.
+
+\bibitem{kaggle_amazon}
+S.~Bansal, ``Amazon prime movies and tv shows.''
+  \url{https://www.kaggle.com/datasets/shivamb/amazon-prime-movies-and-tv-shows},
+  2021.
+\newblock Accessed: 2024.
+
+\bibitem{morris1978counting}
+R.~Morris, ``Counting large numbers of events in small registers,'' {\em
+  Communications of the ACM}, vol.~21, no.~10, pp.~840--842, 1978.
+
+\end{thebibliography}

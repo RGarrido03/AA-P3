@@ -1,0 +1,182 @@
+\section{Discussion}
+\label{sec:discussion}
+
+The experimental results reveal fundamental differences between the counting approaches that have important implications for practical applications. In this section, we analyze these findings and discuss the trade-offs involved in algorithm selection.
+
+\subsection{Probabilistic Counter Analysis}
+
+\subsubsection{Accuracy Characteristics}
+
+The probabilistic counter with $p = 1/8$ demonstrates remarkably consistent performance across all metrics. With a mean absolute error of 15.53 and mean relative error of 51\%, it provides reasonable approximations for individual item counts. The theoretical expected value of the relative error for an item with true count $f$ is:
+
+\begin{equation}
+    E\left[\frac{|\hat{f} - f|}{f}\right] \approx \frac{\sigma(\hat{f})}{f} = \frac{\sqrt{7f}}{f} = \sqrt{\frac{7}{f}}
+\end{equation}
+
+For the average item in our dataset with approximately 96 occurrences (9,668 items / 100 distinct years), this gives an expected relative error of about 27\%. The observed 51\% is higher because:
+\begin{itemize}
+    \item Many items have counts well below the average
+    \item The error metric includes items with very low counts where relative error is amplified
+    \item Some items may not be recorded at all if no increment triggers
+\end{itemize}
+
+\subsubsection{Variance Behavior}
+
+A key characteristic of the probabilistic counter is its inherent variance. Across our 10 iterations with different random seeds, the mean absolute error ranged from 12.52 to 18.14---a variation of approximately 45\%. This stochastic behavior has both advantages and disadvantages:
+
+\textbf{Advantages}:
+\begin{itemize}
+    \item Unbiased estimates enable averaging across multiple runs for improved accuracy
+    \item Random errors tend to cancel out in aggregate statistics
+    \item Useful for Monte Carlo-style analysis where distributional properties matter
+\end{itemize}
+
+\textbf{Disadvantages}:
+\begin{itemize}
+    \item Single-run results may be misleading
+    \item Requires multiple executions for reliable conclusions
+    \item Not suitable for applications requiring reproducibility
+\end{itemize}
+
+\subsubsection{Computational Efficiency}
+
+The probabilistic counter achieves a 3.4 ms runtime, making it approximately 3-4 times faster than the Space-Saving variants. This efficiency stems from:
+\begin{itemize}
+    \item Only $1/8$ of items trigger increment operations
+    \item No need to search for minimum elements
+    \item Simpler logic per update operation
+\end{itemize}
+
+For high-throughput applications where processing latency is critical, this speed advantage may be decisive.
+
+\subsection{Space-Saving Algorithm Analysis}
+
+\subsubsection{Deterministic Behavior}
+
+Perhaps the most striking finding is that the Space-Saving algorithm produces \textbf{identical results across all iterations}. This determinism contrasts sharply with the probabilistic counter and has significant practical implications:
+
+\begin{itemize}
+    \item \textbf{Reproducibility}: Results can be verified and audited without concern for random variation.
+    \item \textbf{Predictability}: Given the same input stream, system behavior is completely predictable.
+    \item \textbf{Debugging}: Issues can be traced deterministically without considering random factors.
+    \item \textbf{Single-run sufficiency}: One execution is sufficient to characterize behavior.
+\end{itemize}
+
+This determinism arises because the algorithm makes decisions based solely on current counter values and the incoming item, with no randomness involved.
+
+\subsubsection{Error Characteristics}
+
+The Space-Saving algorithm exhibits fundamentally different error behavior than the probabilistic counter. While individual count estimates may have high error (mean absolute error of 51.5--144.6 depending on $k$), this metric is somewhat misleading because Space-Saving is designed for top-$k$ identification, not universal count estimation.
+
+The error distribution is highly non-uniform:
+\begin{itemize}
+    \item \textbf{Tracked items}: May have modest overestimation errors bounded by the minimum count at replacement time.
+    \item \textbf{Untracked items}: Have zero reported count, leading to error equal to the true count.
+\end{itemize}
+
+This means high-frequency items (which remain tracked) tend to have accurate estimates, while low-frequency items (which are replaced) have high relative error. This is exactly the desired behavior for frequent item identification.
+
+\subsubsection{Parameter Sensitivity}
+
+The relationship between $k$ and performance metrics follows clear patterns:
+
+\textbf{Error vs. $k$}: Both mean and maximum errors decrease approximately proportionally to $k$. The theoretical bound of $\varepsilon \cdot n = n/k$ is confirmed experimentally.
+
+\textbf{Precision/Recall vs. $k$}: The optimal $k$ for precision/recall (0.67 at $k=15$) does not correspond to the largest $k$ tested. This non-monotonic behavior occurs because:
+\begin{itemize}
+    \item Small $k$ misses many true top items (low recall)
+    \item Very large $k$ includes many non-top items that happen to accumulate counts through the replacement mechanism (lower precision)
+    \item An intermediate $k$ balances these effects
+\end{itemize}
+
+For this dataset, $k=15$ appears to be near-optimal for top-$k$ identification accuracy.
+
+\textbf{Runtime vs. $k$}: Counterintuitively, larger $k$ values show slightly lower runtime. This occurs because with more counters, incoming items are more likely to already be tracked, avoiding the expensive minimum-finding operation. The effect is modest (15.1 ms vs. 10.8 ms) but consistent.
+
+\subsubsection{Error Bound Validation}
+
+Our experimental results validate the theoretical error bounds of the Space-Saving algorithm. Table~\ref{tab:k-sensitivity} shows that maximum observed errors are consistently below the theoretical bound of $\varepsilon \cdot n$:
+
+\begin{itemize}
+    \item $k=5$: Observed max error 1853 vs. bound 1933.6 (96\% of bound)
+    \item $k=10$: Observed max error 848 vs. bound 966.8 (88\% of bound)
+    \item $k=15$: Observed max error 485 vs. bound 644.5 (75\% of bound)
+    \item $k=20$: Observed max error 303 vs. bound 483.4 (63\% of bound)
+\end{itemize}
+
+The gap between observed and theoretical maximum widens as $k$ increases, suggesting the bounds become less tight for larger $k$ values.
+
+\subsection{Algorithm Selection Guidelines}
+
+Based on our analysis, we provide the following guidelines for algorithm selection:
+
+\subsubsection{Choose Probabilistic Counter When:}
+
+\begin{itemize}
+    \item Estimating counts for all items (not just top-$k$) is required
+    \item Lower individual count error is prioritized over perfect reproducibility
+    \item Computational latency is critical and must be minimized
+    \item Multiple runs can be averaged for improved accuracy
+    \item The application can tolerate stochastic variation
+\end{itemize}
+
+\subsubsection{Choose Space-Saving When:}
+
+\begin{itemize}
+    \item Identifying the most frequent items is the primary goal
+    \item Reproducibility and determinism are required
+    \item Memory must be strictly bounded regardless of stream length
+    \item Only top-$k$ results matter, not counts for all items
+    \item The application needs guaranteed error bounds
+\end{itemize}
+
+\subsubsection{Parameter Recommendations}
+
+For Space-Saving, we recommend:
+\begin{itemize}
+    \item Start with $k$ slightly larger than the desired number of top items
+    \item Experiment with values around $k = 1.5 \times$ target top-$k$
+    \item Consider the frequency distribution: heavily skewed distributions may allow smaller $k$
+    \item Monitor precision/recall if ground truth is available for validation
+\end{itemize}
+
+\subsection{Limitations and Threats to Validity}
+
+Several factors limit the generalizability of our findings:
+
+\subsubsection{Dataset Characteristics}
+
+The Amazon Prime dataset has relatively low cardinality (approximately 100 distinct release years). For datasets with millions of distinct items, we would expect:
+\begin{itemize}
+    \item More pronounced memory differences between algorithms
+    \item Different runtime characteristics as hash table sizes grow
+    \item Potentially different optimal $k$ values for Space-Saving
+\end{itemize}
+
+\subsubsection{Single Attribute}
+
+We analyzed only the \texttt{release\_year} attribute. Different attributes (e.g., \texttt{director}, \texttt{cast}) would have different cardinality and frequency distributions, potentially affecting the relative performance of algorithms.
+
+\subsubsection{Implementation Efficiency}
+
+Our Python implementations prioritize clarity over performance. Production implementations in lower-level languages with optimized data structures would show different absolute performance numbers, though relative comparisons should remain valid.
+
+\subsubsection{Fixed Probability}
+
+We tested only $p = 1/8$ for the probabilistic counter. Other probability values would show different accuracy-efficiency trade-offs and might be preferred for specific applications.
+
+\subsection{Theoretical Implications}
+
+Our empirical findings align with and extend the theoretical understanding of these algorithms:
+
+\begin{enumerate}
+    \item The unbiased nature of probabilistic counting is confirmed by the symmetric error distribution around the true values.
+    
+    \item The Space-Saving error bounds are validated experimentally, with observed errors consistently below theoretical maxima.
+    
+    \item The determinism of Space-Saving, while expected from the algorithm design, has not been emphasized in prior work and deserves attention as a practical advantage.
+    
+    \item The non-monotonic precision/recall behavior with increasing $k$ suggests that optimal parameter selection depends on dataset characteristics and cannot be determined a priori.
+\end{enumerate}
+
+These observations provide practical guidance for deploying counting algorithms in real systems and suggest directions for future theoretical analysis.

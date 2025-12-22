@@ -1,0 +1,127 @@
+\subsection{Probabilistic Counter}
+\label{sec:algorithms_probabilistic}
+
+The probabilistic counter, also known as the approximate counter, reduces the number of increment operations by randomly deciding whether to update the count for each incoming item. This technique, inspired by Morris's approximate counting algorithm~\cite{morris1978counting}, trades accuracy for reduced computational overhead while maintaining unbiased estimates.
+
+\subsubsection{Algorithm Description}
+
+The fixed probability counter maintains a hash table similar to the exact counter but differs in the update mechanism. Instead of incrementing the count for every occurrence, it increments with a fixed probability $p$. To compensate for the reduced increment frequency, all count estimates are scaled by $1/p$.
+
+In our implementation, we use $p = 1/8$, meaning:
+\begin{itemize}
+    \item Each incoming item has a 12.5\% chance of incrementing its counter.
+    \item All reported counts are multiplied by the scale factor $s = 1/p = 8$.
+\end{itemize}
+
+Algorithm~\ref{alg:probability} presents the pseudocode for the probabilistic counter.
+
+\begin{algorithm}[htbp]
+    \caption{Fixed Probability Counter ($p = 1/8$)}
+    \label{alg:probability}
+    \begin{algorithmic}[1]
+        \Procedure{Initialize}{$p$}
+            \State $H \gets$ empty hash table
+            \State $p \gets 1/8$ \Comment{Increment probability}
+            \State $s \gets 8$ \Comment{Scale factor $= 1/p$}
+        \EndProcedure
+        \Statex
+        \Procedure{Update}{$x$}
+            \If{$\text{Random}(0, 1) < p$}
+                \If{$x \in H$}
+                    \State $H[x] \gets H[x] + 1$
+                \Else
+                    \State $H[x] \gets 1$
+                \EndIf
+            \EndIf
+        \EndProcedure
+        \Statex
+        \Function{GetCount}{$x$}
+            \If{$x \in H$}
+                \State \Return $H[x] \times s$
+            \Else
+                \State \Return $0$
+            \EndIf
+        \EndFunction
+        \Statex
+        \Function{GetTopK}{$k$}
+            \State Scale all counts in $H$ by $s$
+            \State Sort items by scaled count in descending order
+            \State \Return first $k$ items with their scaled counts
+        \EndFunction
+    \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Statistical Properties}
+
+Let $n_x$ be the true number of occurrences of item $x$, and let $C_x$ be the raw count stored in the counter (before scaling). The probabilistic counter has the following statistical properties:
+
+\textbf{Distribution}: The raw count $C_x$ follows a binomial distribution:
+\begin{equation}
+    C_x \sim \text{Binomial}(n_x, p)
+\end{equation}
+
+\textbf{Expected Value}: The expected value of the raw count is:
+\begin{equation}
+    E[C_x] = n_x \cdot p
+\end{equation}
+
+After scaling by $s = 1/p$, the estimated count $\hat{f}_x = C_x \cdot s$ has expected value:
+\begin{equation}
+    E[\hat{f}_x] = E[C_x \cdot s] = n_x \cdot p \cdot \frac{1}{p} = n_x = f_x
+\end{equation}
+
+This demonstrates that the probabilistic counter provides \textbf{unbiased estimates} of the true frequency.
+
+\textbf{Variance}: The variance of the raw count is:
+\begin{equation}
+    \text{Var}(C_x) = n_x \cdot p \cdot (1 - p)
+\end{equation}
+
+For the scaled estimate:
+\begin{equation}
+    \text{Var}(\hat{f}_x) = s^2 \cdot \text{Var}(C_x) = \frac{n_x \cdot (1 - p)}{p}
+\end{equation}
+
+With $p = 1/8$:
+\begin{equation}
+    \text{Var}(\hat{f}_x) = \frac{n_x \cdot (7/8)}{1/8} = 7 \cdot n_x
+\end{equation}
+
+\textbf{Standard Deviation}: The standard deviation of the estimate is:
+\begin{equation}
+    \sigma(\hat{f}_x) = \sqrt{7 \cdot n_x} \approx 2.65 \sqrt{n_x}
+\end{equation}
+
+This shows that the error grows as the square root of the true count, meaning that relative error decreases for more frequent items.
+
+\subsubsection{Complexity Analysis}
+
+\textbf{Time Complexity}:
+\begin{itemize}
+    \item \textbf{Update}: $O(1)$ amortized time. On average, only $p \cdot n$ increments are performed for $n$ items.
+    \item \textbf{Query}: $O(1)$ amortized time.
+    \item \textbf{Top-$k$ retrieval}: $O(m \log m)$ where $m$ is the number of items with non-zero counts.
+\end{itemize}
+
+\textbf{Space Complexity}: $O(m)$ where $m$ is the number of items with at least one recorded increment. Note that due to the probabilistic nature, items with very low frequency may not appear in the counter at all.
+
+\subsubsection{Trade-offs}
+
+The probabilistic counter offers several trade-offs compared to exact counting:
+
+\textbf{Advantages}:
+\begin{itemize}
+    \item Reduced number of increment operations (on average $1/8$ of exact counter).
+    \item Unbiased estimates that converge to true values with repeated measurements.
+    \item Simple implementation with minimal overhead.
+\end{itemize}
+
+\textbf{Disadvantages}:
+\begin{itemize}
+    \item Non-deterministic: Different runs produce different results.
+    \item Variance in estimates, particularly significant for low-frequency items.
+    \item May miss items that occur very rarely (if no increment is triggered).
+    \item Does not reduce memory for distinct item storage.
+\end{itemize}
+
+The choice of $p = 1/8$ represents a balance between accuracy and computational savings. Lower values of $p$ would reduce operations further but increase variance, while higher values approach exact counting.

@@ -1,0 +1,119 @@
+
+\section{Testing Methodology}
+\label{sec:methodology}
+
+This section describes the experimental setup, implementation details, and evaluation procedures used to compare the three counting algorithms.
+
+\subsection{Implementation Environment}
+
+All algorithms were implemented in Python 3.11 using standard library data structures. The experiments were conducted on a system with the following specifications:
+
+\begin{itemize}
+    \item Operating System: macOS
+    \item Python Version: 3.11+
+    \item Memory measurement: Using Python's \texttt{tracemalloc} module
+    \item Timing: Using Python's \texttt{time.perf\_counter()} for high-resolution timing
+\end{itemize}
+
+The implementations prioritize clarity and correctness over micro-optimizations, as the goal is to compare the fundamental algorithmic characteristics rather than implementation-specific performance.
+
+\subsection{Algorithm Configurations}
+
+\subsubsection{Exact Counter}
+
+The exact counter serves as the baseline with no configurable parameters. It uses a Python dictionary (hash table) to maintain counts for all distinct items.
+
+\subsubsection{Probabilistic Counter}
+
+The probabilistic counter was configured with:
+\begin{itemize}
+    \item \textbf{Probability}: $p = 1/8 = 0.125$
+    \item \textbf{Scale factor}: $s = 8$
+    \item \textbf{Random seeds}: Seeds 0 through 9 for 10 independent iterations
+\end{itemize}
+
+Using fixed random seeds ensures reproducibility while allowing us to observe the variance across different random sequences.
+
+\subsubsection{Space-Saving Counter}
+
+The Space-Saving algorithm was tested with multiple values of $k$ to analyze the sensitivity to this parameter:
+\begin{itemize}
+    \item $k \in \{5, 10, 15, 20\}$
+\end{itemize}
+
+These values correspond to error parameters $\varepsilon = 1/k$ of 0.2, 0.1, 0.067, and 0.05, respectively. For each $k$ value, we ran 10 iterations, though as we will show, the results are deterministic across iterations.
+
+\subsection{Experimental Procedure}
+
+The benchmark procedure follows these steps:
+
+\begin{enumerate}
+    \item \textbf{Data Loading}: Load the Amazon Prime dataset and extract the \texttt{release\_year} column, yielding 9,668 integer values.
+    
+    \item \textbf{Ground Truth Computation}: Run the exact counter to establish true frequencies for all release years.
+    
+    \item \textbf{Algorithm Execution}: For each algorithm configuration:
+    \begin{enumerate}
+        \item Reset the counter
+        \item Start memory tracking
+        \item Start timing
+        \item Process all 9,668 items sequentially
+        \item Stop timing
+        \item Record peak memory usage
+        \item Extract counts and compare with ground truth
+    \end{enumerate}
+    
+    \item \textbf{Iteration}: Repeat each configuration 10 times to capture variance (for probabilistic) and verify determinism (for Space-Saving).
+\end{enumerate}
+
+\subsection{Metrics Computation}
+
+For each algorithm run, we compute the following metrics by comparing against the exact counter results:
+
+\subsubsection{Error Statistics}
+
+For all items that appear in either the ground truth or the algorithm's output:
+\begin{itemize}
+    \item \textbf{Mean Absolute Error}: Average of $|\hat{f}_i - f_i|$ across all items
+    \item \textbf{Max Absolute Error}: Maximum $|\hat{f}_i - f_i|$
+    \item \textbf{Min Absolute Error}: Minimum $|\hat{f}_i - f_i|$
+    \item \textbf{Mean Relative Error}: Average of $|\hat{f}_i - f_i| / \max(f_i, 1)$
+    \item \textbf{Max Relative Error}: Maximum relative error
+    \item \textbf{Min Relative Error}: Minimum relative error
+\end{itemize}
+
+\subsubsection{Top-$k$ Identification}
+
+For the Space-Saving algorithm with parameter $k$, we compute precision and recall by comparing the algorithm's top-$k$ items with the true top-$k$ from the exact counter.
+
+\subsubsection{Performance Metrics}
+
+\begin{itemize}
+    \item \textbf{Runtime}: Wall-clock time in seconds to process all items
+    \item \textbf{Peak Memory}: Maximum memory allocated during processing (MB)
+    \item \textbf{Current Memory}: Memory in use at the end of processing (MB)
+\end{itemize}
+
+\subsection{Visualization}
+
+To facilitate analysis, we generate several visualizations:
+
+\begin{itemize}
+    \item Error distribution plots (histograms and CDFs) for absolute and relative errors
+    \item Performance comparison bar charts for runtime and memory
+    \item Sensitivity analysis plots for Space-Saving $k$ parameter
+    \item Precision/recall curves for top-$k$ identification
+    \item Heatmaps summarizing multi-dimensional comparisons
+\end{itemize}
+
+These visualizations help identify patterns and trade-offs that may not be apparent from summary statistics alone.
+
+\subsection{Reproducibility}
+
+To ensure reproducibility:
+\begin{itemize}
+    \item All random seeds are fixed and documented
+    \item The complete source code is available in the project repository
+    \item Raw benchmark results are saved in both CSV and JSON formats
+    \item All plots are generated programmatically from the raw data
+\end{itemize}

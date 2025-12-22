@@ -1,0 +1,86 @@
+\subsection{Exact Counter}
+\label{sec:algorithms_exact}
+
+The exact counter serves as our baseline algorithm, providing ground truth frequency counts against which we evaluate the approximate methods. This approach maintains perfect accuracy by storing the exact count for every distinct item encountered in the data stream.
+
+\subsubsection{Algorithm Description}
+
+The exact counter employs a hash table (dictionary) data structure to map items to their occurrence counts. When processing a stream, the algorithm performs the following operations:
+
+\begin{enumerate}
+    \item \textbf{Initialization}: Create an empty hash table $H = \{\}$.
+    \item \textbf{Update}: For each incoming item $x$:
+    \begin{itemize}
+        \item If $x \in H$, increment $H[x]$ by 1.
+        \item Otherwise, insert $x$ into $H$ with count 1.
+    \end{itemize}
+    \item \textbf{Query}: Return $H[x]$ if $x \in H$, otherwise return 0.
+\end{enumerate}
+
+Algorithm~\ref{alg:exact} presents the pseudocode for the exact counter.
+
+\begin{algorithm}[htbp]
+    \caption{Exact Counter}
+    \label{alg:exact}
+    \begin{algorithmic}[1]
+        \Procedure{Initialize}{}
+            \State $H \gets$ empty hash table
+        \EndProcedure
+        \Statex
+        \Procedure{Update}{$x$}
+            \If{$x \in H$}
+                \State $H[x] \gets H[x] + 1$
+            \Else
+                \State $H[x] \gets 1$
+            \EndIf
+        \EndProcedure
+        \Statex
+        \Function{GetCount}{$x$}
+            \If{$x \in H$}
+                \State \Return $H[x]$
+            \Else
+                \State \Return $0$
+            \EndIf
+        \EndFunction
+        \Statex
+        \Function{GetTopK}{$k$}
+            \State Sort items in $H$ by count in descending order
+            \State \Return first $k$ items with their counts
+        \EndFunction
+    \end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Complexity Analysis}
+
+The exact counter offers excellent time complexity but requires space proportional to the number of distinct items:
+
+\textbf{Time Complexity}:
+\begin{itemize}
+    \item \textbf{Update}: $O(1)$ amortized time per operation using a hash table with good hash function.
+    \item \textbf{Query}: $O(1)$ amortized time per query.
+    \item \textbf{Top-$k$ retrieval}: $O(m \log m)$ where $m$ is the number of distinct items, due to the sorting step. This can be improved to $O(m + k \log k)$ using selection algorithms.
+\end{itemize}
+
+\textbf{Space Complexity}: $O(m)$ where $m$ is the number of distinct items. Each item requires storage for both the key (item identifier) and the count value.
+
+\subsubsection{Properties}
+
+The exact counter provides the following guarantees:
+
+\begin{itemize}
+    \item \textbf{Perfect accuracy}: For any item $x$, the returned count equals the true frequency: $\hat{f}_x = f_x$.
+    \item \textbf{Deterministic}: Given the same input stream, the algorithm always produces identical results.
+    \item \textbf{Complete coverage}: Every item that appears at least once is tracked and can be queried.
+\end{itemize}
+
+\subsubsection{Limitations}
+
+The primary limitation of exact counting is its memory requirement. For streams with high cardinality (many distinct items) or unbounded streams, the memory consumption grows without bound. This makes exact counting impractical for:
+
+\begin{itemize}
+    \item Network traffic analysis with millions of distinct IP addresses or flow identifiers.
+    \item Web analytics tracking unique user sessions or search queries.
+    \item Sensor networks with continuous data streams and limited memory.
+\end{itemize}
+
+In such scenarios, approximate counting methods provide a practical alternative by bounding memory usage at the cost of some accuracy loss.

@@ -1,0 +1,30 @@
+\section{Introduction}
+\label{sec:introduction}
+
+The identification of frequent items in data streams represents one of the most fundamental challenges in modern data processing systems. As the volume and velocity of data continue to grow exponentially, applications such as network traffic monitoring, search query analysis, and recommendation systems must efficiently identify the most commonly occurring elements without maintaining complete historical records~\cite{cormode2012synopses}.
+
+Traditional approaches to frequency counting maintain exact counts for each unique item using hash tables or similar data structures. While these methods provide perfect accuracy, they require memory proportional to the number of distinct items in the stream. For datasets with high cardinality or continuous streams of unbounded length, this approach becomes impractical or even impossible~\cite{metwally2005efficient}.
+
+This fundamental tension between accuracy and resource consumption has motivated the development of approximate counting techniques. These methods trade perfect accuracy for bounded memory usage, making them suitable for resource-constrained environments and real-time processing scenarios. Two prominent categories of such techniques are probabilistic counters, which randomly decide whether to increment counts, and sketch-based algorithms, which maintain compact summaries of the data stream~\cite{morris1978counting, charikar2002finding}.
+
+In this paper, we present a comprehensive empirical analysis of three distinct counting approaches:
+
+\begin{enumerate}
+    \item \textbf{Exact Counter}: A baseline implementation using hash tables that maintains precise counts for all items. This serves as the ground truth for evaluating the accuracy of approximate methods.
+    
+    \item \textbf{Fixed Probability Counter}: An approximate counter that increments with probability $p = 1/8$ and scales estimates by factor $1/p = 8$. This approach reduces the expected number of increment operations while providing unbiased estimates of true counts.
+    
+    \item \textbf{Space-Saving Algorithm}: A deterministic streaming algorithm that maintains exactly $k$ counters to identify the most frequent items. When a new item arrives and all counters are occupied, it replaces the item with the minimum count, providing guaranteed error bounds for frequency estimation~\cite{metwally2005efficient}.
+\end{enumerate}
+
+Our experimental evaluation uses the Amazon Prime Movies and TV Shows dataset~\cite{amazonprime}, specifically analyzing the \texttt{release\_year} attribute across 9,668 entries. This dataset provides a realistic distribution of item frequencies, with release years ranging from 1920 to 2021, exhibiting the skewed distribution commonly found in real-world applications where a small number of items account for a large proportion of total occurrences.
+
+The contributions of this paper are as follows:
+\begin{itemize}
+    \item A detailed implementation and analysis of three counting algorithms with different accuracy-resource trade-offs.
+    \item Comprehensive experimental evaluation measuring runtime, memory consumption, and various error metrics.
+    \item Insights into the deterministic nature of Space-Saving versus the stochastic behavior of probabilistic counters.
+    \item Practical recommendations for algorithm selection based on application requirements.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:problem-revised} formally defines the frequent items problem and describes our experimental dataset. Section~\ref{sec:algorithms} presents the three counting algorithms with their theoretical properties. Section~\ref{sec:methodology} describes our experimental methodology, including the metrics used for evaluation. Section~\ref{sec:results} presents the experimental results with detailed tables and visualizations. Section~\ref{sec:discussion} analyzes the results and discusses the trade-offs between the algorithms. Finally, Section~\ref{sec:conclusion} summarizes our findings and suggests directions for future work.
