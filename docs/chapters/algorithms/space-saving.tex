@@ -9,57 +9,57 @@ The Space-Saving algorithm maintains exactly $k$ counters, where $k$ is a parame
 
 The algorithm processes the stream as follows:
 \begin{enumerate}
-    \item \textbf{Initialization}: Create $k$ empty slots for tracking items and their counts.
-    \item \textbf{Update}: For each incoming item $x$:
+  \item \textbf{Initialization}: Create $k$ empty slots for tracking items and their counts.
+  \item \textbf{Update}: For each incoming item $x$:
     \begin{itemize}
-        \item If $x$ is already being tracked, increment its counter.
-        \item If $x$ is not tracked and there is an empty slot, add $x$ with count 1.
-        \item If $x$ is not tracked and all slots are full, find the item $y$ with the minimum count, replace $y$ with $x$, and set $x$'s count to $y$'s count plus 1.
+      \item If $x$ is already being tracked, increment its counter.
+      \item If $x$ is not tracked and there is an empty slot, add $x$ with count 1.
+      \item If $x$ is not tracked and all slots are full, find the item $y$ with the minimum count, replace $y$ with $x$, and set $x$'s count to $y$'s count plus 1.
     \end{itemize}
-    \item \textbf{Query}: Return the stored count if the item is being tracked, otherwise return 0.
+  \item \textbf{Query}: Return the stored count if the item is being tracked, otherwise return 0.
 \end{enumerate}
 
 Algorithm~\ref{alg:space-saving} presents the detailed pseudocode.
 
 \begin{algorithm}[htbp]
-    \caption{Space-Saving Algorithm}
-    \label{alg:space-saving}
-    \begin{algorithmic}[1]
-        \Procedure{Initialize}{$k$}
-            \State $H \gets$ empty hash table \Comment{Maps items to counts}
-            \State $k \gets$ maximum number of counters
-        \EndProcedure
-        \Statex
-        \Function{FindMinItem}{}
-            \State \Return item in $H$ with minimum count
-        \EndFunction
-        \Statex
-        \Procedure{Update}{$x$}
-            \If{$x \in H$}
-                \State $H[x] \gets H[x] + 1$ \Comment{Increment existing}
-            \ElsIf{$|H| < k$}
-                \State $H[x] \gets 1$ \Comment{Add new item}
-            \Else
-                \State $y \gets \Call{FindMinItem}{}$ \Comment{Find victim}
-                \State $c_{\min} \gets H[y]$
-                \State Remove $y$ from $H$
-                \State $H[x] \gets c_{\min} + 1$ \Comment{Replace and increment}
-            \EndIf
-        \EndProcedure
-        \Statex
-        \Function{GetCount}{$x$}
-            \If{$x \in H$}
-                \State \Return $H[x]$
-            \Else
-                \State \Return $0$
-            \EndIf
-        \EndFunction
-        \Statex
-        \Function{GetTopK}{$k'$}
-            \State Sort items in $H$ by count in descending order
-            \State \Return first $\min(k', |H|)$ items with their counts
-        \EndFunction
-    \end{algorithmic}
+  \caption{Space-Saving Algorithm}
+  \label{alg:space-saving}
+  \begin{algorithmic}[1]
+    \Procedure{Initialize}{$k$}
+    \State $H \gets$ empty hash table \Comment{Maps items to counts}
+    \State $k \gets$ maximum number of counters
+    \EndProcedure
+    \Statex
+    \Function{FindMinItem}{}
+    \State \Return item in $H$ with minimum count
+    \EndFunction
+    \Statex
+    \Procedure{Update}{$x$}
+    \If{$x \in H$}
+    \State $H[x] \gets H[x] + 1$ \Comment{Increment existing}
+    \ElsIf{$|H| < k$}
+    \State $H[x] \gets 1$ \Comment{Add new item}
+    \Else
+    \State $y \gets \Call{FindMinItem}{}$ \Comment{Find victim}
+    \State $c_{\min} \gets H[y]$
+    \State Remove $y$ from $H$
+    \State $H[x] \gets c_{\min} + 1$ \Comment{Replace and increment}
+    \EndIf
+    \EndProcedure
+    \Statex
+    \Function{GetCount}{$x$}
+    \If{$x \in H$}
+    \State \Return $H[x]$
+    \Else
+    \State \Return $0$
+    \EndIf
+    \EndFunction
+    \Statex
+    \Function{GetTopK}{$k'$}
+    \State Sort items in $H$ by count in descending order
+    \State \Return first $\min(k', |H|)$ items with their counts
+    \EndFunction
+  \end{algorithmic}
 \end{algorithm}
 
 \subsubsection{Theoretical Properties}
@@ -68,69 +68,80 @@ The Space-Saving algorithm provides strong theoretical guarantees that make it p
 
 \textbf{Counter Sum Property}: The sum of all counters always equals the total number of processed items:
 \begin{equation}
-    \sum_{x \in H} H[x] = n
+  \sum_{x \in H} H[x] = n
 \end{equation}
 
 This invariant holds because each item either increments an existing counter or results in a replacement (which also increments).
 
 \textbf{Average Counter Value}: Given $k$ counters and $n$ total items:
 \begin{equation}
-    \text{Average count} = \frac{n}{k} = \varepsilon \cdot n
+  \text{Average count} = \frac{n}{k} = \varepsilon \cdot n
 \end{equation}
 where $\varepsilon = 1/k$ is the error parameter.
 
 \textbf{Minimum Count Bound}: The minimum count among all tracked items satisfies:
 \begin{equation}
-    c_{\min} \leq \frac{n}{k} = \varepsilon \cdot n
+  c_{\min} \leq \frac{n}{k} = \varepsilon \cdot n
 \end{equation}
 
 This is because if all counters exceeded this value, their sum would exceed $n$.
 
 \textbf{Error Bound}: For any item $x$, let $\hat{f}_x$ be the estimated count (stored value if tracked, 0 otherwise) and $f_x$ be the true count. Then:
 \begin{equation}
-    f_x - \varepsilon \cdot n \leq \hat{f}_x \leq f_x + \varepsilon \cdot n
+  f_x - \varepsilon \cdot n \leq \hat{f}_x \leq f_x + \varepsilon \cdot n
 \end{equation}
 
 More specifically, the Space-Saving algorithm provides the following guarantee: the stored count for a tracked item overestimates the true count by at most $c_{\min}$ (the minimum count at the time of the last replacement involving that item).
 
 \textbf{Frequent Item Guarantee}: Every item with true frequency $f_x > \varepsilon \cdot n$ is guaranteed to be tracked:
 \begin{equation}
-    f_x > \frac{n}{k} \implies x \in H
+  f_x > \frac{n}{k} \implies x \in H
 \end{equation}
 
 This means Space-Saving never misses a truly frequent item, though it may include some false positives.
 
 \subsubsection{Complexity Analysis}
 
+This algorithm allows for a fixed memory usage and thus a fixed space complexity regarding the number of distinct items in the stream.
+
 \textbf{Time Complexity}:
 \begin{itemize}
-    \item \textbf{Update}: $O(k)$ in the worst case to find the minimum counter. This can be improved to $O(\log k)$ using a min-heap or $O(1)$ amortized using the Stream-Summary data structure~\cite{metwally2005efficient}.
-    \item \textbf{Query}: $O(1)$ using hash table lookup.
-    \item \textbf{Top-$k$ retrieval}: $O(k \log k)$ for sorting, or $O(k)$ if maintaining sorted order.
+  \item \textbf{Update}: $O(k)$ in the worst case to find the minimum counter. This can be improved to $O(\log k)$ using a min-heap or $O(1)$ amortized using the Stream-Summary data structure~\cite{metwally2005efficient}.
+  \item \textbf{Query}: $O(1)$ using hash table lookup.
+  \item \textbf{Top-$k$ retrieval}: $O(k \log k)$ for sorting, or $O(k)$ if maintaining sorted order.
 \end{itemize}
 
 \textbf{Space Complexity}: $O(k)$ strictly bounded. The algorithm uses exactly $k$ counters regardless of stream length or item distribution.
 
 \subsubsection{Parameter Selection}
 
-The choice of $k$ involves a trade-off between memory usage and accuracy:
+The choice of $k$ involves a trade-off between memory usage and accuracy, as per Table~\ref{tab:space-saving-parameters}.
 
-\begin{itemize}
-    \item \textbf{Larger $k$}: Lower error bound ($\varepsilon = 1/k$), better precision/recall for top-$k$ queries, but higher memory usage.
-    \item \textbf{Smaller $k$}: Less memory, but larger potential errors and more false positives in frequent item identification.
-\end{itemize}
+\begin{table}[!ht]
+  \centering
+  \caption{Space-Saving Parameter Trade-off}
+  \label{tab:space-saving-parameters}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Attribute} & \textbf{Higher $k$} & \textbf{Lower $k$} \\
+    \midrule
+    Error bound ($\varepsilon = 1/k$) & Lower & Higher \\
+    Memory usage & Higher & Lower \\
+    Precision/recall & Higher & Lower \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 For identifying items with frequency above a threshold $\phi$, one should choose $k \geq 1/\phi$ to guarantee no false negatives.
 
-\subsubsection{Comparison with Probabilistic Counter}
+\subsubsection{Comparison with other algorithms}
 
-Unlike the probabilistic counter, the Space-Saving algorithm is:
+Unlike the probabilistic counter, the Space-Saving algorithm is deterministic, as it produces the same results given the same input stream and the same $k$. Besides that, it also features some other advantages:
 
 \begin{itemize}
-    \item \textbf{Deterministic}: Given the same input stream, it always produces identical results.
-    \item \textbf{Bounded memory}: Uses exactly $k$ counters regardless of the number of distinct items.
-    \item \textbf{Focused on top-$k$}: Optimized for identifying frequent items rather than estimating all counts.
-    \item \textbf{Biased estimates}: May overestimate counts due to the replacement mechanism.
+  \item Bounded memory: Uses exactly $k$ counters regardless of the number of distinct items.
+  \item Focused on top-$k$: Optimized for identifying frequent items rather than estimating all counts.
+  \item Biased estimates: May overestimate counts due to the replacement mechanism.
 \end{itemize}
 
-The Space-Saving algorithm is particularly well-suited for applications where identifying the most frequent items is more important than obtaining accurate individual counts for all items.
+This algorithm is particularly well-suited for applications where identifying the most frequent items is more important than obtaining accurate individual counts for all items.

@@ -1,22 +1,22 @@
 \begin{thebibliography}{1}
 
+\bibitem{cormode2012synopses}
+G.~Cormode, M.~Garofalakis, P.~J. Haas, and C.~Jermaine, ``Synopses for massive data: Samples, histograms, wavelets, sketches,'' {\em Foundations and Trends in Databases}, vol.~4, no.~1--3, pp.~1--294, 2012.
+
 \bibitem{metwally2005efficient}
-A.~Metwally, D.~Agrawal, and A.~El~Abbadi, ``Efficient computation of frequent
-  and top-k elements in data streams,'' in {\em International conference on
-  database theory}, pp.~398--412, Springer, 2005.
-
-\bibitem{cormode2010finding}
-G.~Cormode and M.~Hadjieleftheriou, ``Finding frequent items in data streams,''
-  {\em Proceedings of the VLDB Endowment}, vol.~1, no.~2, pp.~1530--1541, 2008.
-
-\bibitem{kaggle_amazon}
-S.~Bansal, ``Amazon prime movies and tv shows.''
-  \url{https://www.kaggle.com/datasets/shivamb/amazon-prime-movies-and-tv-shows},
-  2021.
-\newblock Accessed: 2024.
+A.~Metwally, D.~Agrawal, and A.~El~Abbadi, ``Efficient computation of frequent and top-k elements in data streams,'' pp.~398--412, 2005.
 
 \bibitem{morris1978counting}
-R.~Morris, ``Counting large numbers of events in small registers,'' {\em
-  Communications of the ACM}, vol.~21, no.~10, pp.~840--842, 1978.
+R.~Morris, ``Counting large numbers of events in small registers,'' {\em Communications of the ACM}, vol.~21, no.~10, pp.~840--842, 1978.
+
+\bibitem{charikar2002finding}
+M.~Charikar, K.~Chen, and M.~Farach-Colton, ``Finding frequent items in data streams,'' pp.~693--703, 2002.
+
+\bibitem{amazonprime}
+S.~Bansal, ``Amazon prime movies and tv shows.'' \url{https://www.kaggle.com/datasets/shivamb/amazon-prime-movies-and-tv-shows}, 2021.
+\newblock Kaggle Dataset.
+
+\bibitem{cormode2005countmin}
+G.~Cormode and S.~Muthukrishnan, ``An improved data stream summary: the count-min sketch and its applications,'' {\em Journal of Algorithms}, vol.~55, no.~1, pp.~58--75, 2005.
 
 \end{thebibliography}

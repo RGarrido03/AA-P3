@@ -8,20 +8,23 @@ This section presents the experimental results from our benchmark study. We anal
 Table~\ref{tab:error-metrics} summarizes the error statistics for the probabilistic counter and Space-Saving algorithm with different $k$ values. All values represent averages across 10 iterations.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Error Metrics Comparison}
-    \label{tab:error-metrics}
-    \begin{tabular}{lccccc}
-        \toprule
-        \textbf{Algorithm} & \textbf{Mean Abs.} & \textbf{Max Abs.} & \textbf{Mean Rel.} & \textbf{Max Rel.} \\
-        \midrule
-        Probability ($p=1/8$) & 15.53 & 129.0 & 0.51 & 4.52 \\
-        Space-Saving $k=5$ & 144.6 & 1853 & 2.32 & 115.8 \\
-        Space-Saving $k=10$ & 100.1 & 848 & 2.16 & 53.0 \\
-        Space-Saving $k=15$ & 70.0 & 485 & 1.69 & 30.3 \\
-        Space-Saving $k=20$ & 51.5 & 303 & 1.49 & 18.9 \\
-        \bottomrule
-    \end{tabular}
+  \centering
+  \caption{Error Metrics Comparison}
+  \label{tab:error-metrics}
+  \begin{tabular}{lcccc}
+    \toprule
+    \multirow{2}{*}{\textbf{Algorithm}} &
+    \multicolumn{2}{c}{\textbf{Absolute Error}} &
+    \multicolumn{2}{c}{\textbf{Relative Error}} \\
+    & \textbf{Mean} & \textbf{Maximum} & \textbf{Mean} & \textbf{Maximum} \\
+    \midrule
+    Probability ($p=1/8$) & 15.53 & 129.0 & 0.51 & 4.52 \\
+    Space-Saving $k=5$ & 144.6 & 1853 & 2.32 & 115.8 \\
+    Space-Saving $k=10$ & 100.1 & 848 & 2.16 & 53.0 \\
+    Space-Saving $k=15$ & 70.0 & 485 & 1.69 & 30.3 \\
+    Space-Saving $k=20$ & 51.5 & 303 & 1.49 & 18.9 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 The probabilistic counter achieves significantly lower error metrics than the Space-Saving algorithm for individual count estimation. The mean absolute error of 15.53 for the probabilistic counter is approximately 3 to 10 times lower than the Space-Saving variants. However, this comparison does not account for the fundamentally different objectives of the two algorithms.
@@ -29,10 +32,10 @@ The probabilistic counter achieves significantly lower error metrics than the Sp
 Figure~\ref{fig:error-statistics} provides a visual comparison of the error distributions. The probabilistic counter shows a tight distribution centered around its mean, while Space-Saving exhibits much wider spread with heavy tails corresponding to items that were never tracked or were replaced early in the stream.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/error_statistics.pdf}
-    \caption{Comparison of error statistics across algorithms. The probabilistic counter shows consistently lower errors, while Space-Saving errors decrease as $k$ increases.}
-    \label{fig:error-statistics}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/error_statistics.pdf}
+  \caption{Comparison of error statistics across algorithms. The probabilistic counter shows consistently lower errors, while Space-Saving errors decrease as $k$ increases.}
+  \label{fig:error-statistics}
 \end{figure}
 
 \subsection{Space-Saving Parameter Sensitivity}
@@ -40,28 +43,28 @@ Figure~\ref{fig:error-statistics} provides a visual comparison of the error dist
 A key finding is the relationship between the $k$ parameter and error magnitude for the Space-Saving algorithm. Table~\ref{tab:k-sensitivity} shows how errors scale inversely with $k$.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Space-Saving Error vs. $k$ Parameter}
-    \label{tab:k-sensitivity}
-    \begin{tabular}{ccccc}
-        \toprule
-        $k$ & $\varepsilon = 1/k$ & Mean Abs. Err. & Max Abs. Err. & Theory Bound ($\varepsilon n$) \\
-        \midrule
-        5 & 0.200 & 144.6 & 1853 & 1933.6 \\
-        10 & 0.100 & 100.1 & 848 & 966.8 \\
-        15 & 0.067 & 70.0 & 485 & 644.5 \\
-        20 & 0.050 & 51.5 & 303 & 483.4 \\
-        \bottomrule
-    \end{tabular}
+  \centering
+  \caption{Space-Saving Error vs. $k$ Parameter}
+  \label{tab:k-sensitivity}
+  \begin{tabular}{ccccc}
+    \toprule
+    $k$ & $\varepsilon = 1/k$ & Mean Abs. Err. & Max Abs. Err. & Theory Bound ($\varepsilon n$) \\
+    \midrule
+    5 & 0.200 & 144.6 & 1853 & 1933.6 \\
+    10 & 0.100 & 100.1 & 848 & 966.8 \\
+    15 & 0.067 & 70.0 & 485 & 644.5 \\
+    20 & 0.050 & 51.5 & 303 & 483.4 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 The theoretical error bound of $\varepsilon \cdot n$ provides an upper limit on the estimation error. Our experimental results show that the actual maximum errors are close to but within these bounds, validating the theoretical guarantees of the Space-Saving algorithm.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/space_saving_k_sensitivity.pdf}
-    \caption{Impact of the $k$ parameter on Space-Saving algorithm performance. Error metrics decrease approximately proportionally with increasing $k$.}
-    \label{fig:k-sensitivity}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/space_saving_k_sensitivity.pdf}
+  \caption{Impact of the $k$ parameter on Space-Saving algorithm performance. Error metrics decrease approximately proportionally with increasing $k$.}
+  \label{fig:k-sensitivity}
 \end{figure}
 
 \subsection{Top-$k$ Identification Performance}
@@ -69,28 +72,28 @@ The theoretical error bound of $\varepsilon \cdot n$ provides an upper limit on 
 For applications focused on identifying the most frequent items, precision and recall are more relevant metrics than individual count accuracy. Table~\ref{tab:topk-metrics} presents these metrics for the Space-Saving algorithm.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Top-$k$ Identification: Precision and Recall}
-    \label{tab:topk-metrics}
-    \begin{tabular}{cccc}
-        \toprule
-        $k$ & Precision & Recall & F1-Score \\
-        \midrule
-        5 & 0.40 & 0.40 & 0.40 \\
-        10 & 0.50 & 0.50 & 0.50 \\
-        15 & 0.67 & 0.67 & 0.67 \\
-        20 & 0.60 & 0.60 & 0.60 \\
-        \bottomrule
-    \end{tabular}
+  \centering
+  \caption{Top-$k$ Identification: Precision and Recall}
+  \label{tab:topk-metrics}
+  \begin{tabular}{ccc}
+    \toprule
+    $k$ & Precision & Recall \\
+    \midrule
+    5  & 0.40 & 0.40 \\
+    10 & 0.50 & 0.50 \\
+    15 & 0.67 & 0.67 \\
+    20 & 0.60 & 0.60 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 An interesting finding is that precision/recall peaks at $k=15$ rather than continuing to increase with larger $k$. The drop at $k=20$ suggests that the additional counters begin to include items that are not truly in the top-20, reducing precision. This behavior reflects the specific frequency distribution of the dataset.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/topk_precision_recall_vs_k.pdf}
-    \caption{Precision and recall for top-$k$ identification using Space-Saving algorithm. The optimal $k=15$ achieves 67\% accuracy.}
-    \label{fig:topk-precision-recall}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/topk_precision_recall_vs_k.pdf}
+  \caption{Precision and recall for top-$k$ identification using Space-Saving algorithm. The optimal $k=15$ achieves 67\% accuracy.}
+  \label{fig:topk-precision-recall}
 \end{figure}
 
 \subsection{Variance Analysis}
@@ -102,84 +105,74 @@ A critical observation from our experiments is the difference in variance behavi
 Table~\ref{tab:prob-variance} shows the variation in error metrics across the 10 iterations for the probabilistic counter.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Probabilistic Counter: Variance Across Iterations}
-    \label{tab:prob-variance}
-    \begin{tabular}{lcccc}
-        \toprule
-        \textbf{Metric} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Std Dev} \\
-        \midrule
-        Mean Abs. Error & 12.52 & 18.14 & 15.53 & 1.76 \\
-        Max Abs. Error & 89 & 185 & 129.0 & 32.1 \\
-        Mean Rel. Error & 0.455 & 0.571 & 0.506 & 0.04 \\
-        \bottomrule
-    \end{tabular}
+  \centering
+  \caption{Probabilistic Counter: Variance Across Iterations}
+  \label{tab:prob-variance}
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Metric} & \textbf{Min} & \textbf{Max} & \textbf{Mean} & \textbf{Std Dev} \\
+    \midrule
+    Mean Abs. Error & 12.52 & 18.14 & 15.53 & 1.76 \\
+    Max Abs. Error & 89 & 185 & 129.0 & 32.1 \\
+    Mean Rel. Error & 0.455 & 0.571 & 0.506 & 0.04 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 The variance in results confirms the stochastic nature of the probabilistic counter. Different random seeds lead to different increment patterns, resulting in variation in both mean and maximum errors.
 
 \subsubsection{Space-Saving Determinism}
 
-In contrast, the Space-Saving algorithm produces \textbf{identical results across all 10 iterations} for each $k$ value. This deterministic behavior is a direct consequence of the algorithm design: given the same input stream and the same $k$, the algorithm always makes the same decisions about which items to track and replace.
-
-This determinism has practical implications:
-\begin{itemize}
-    \item Results are reproducible without needing to fix random seeds.
-    \item A single run is sufficient to characterize algorithm behavior.
-    \item Debugging and verification are straightforward.
-\end{itemize}
+In contrast, the Space-Saving algorithm produces identical results across all 10 iterations for each $k$ value. This deterministic behavior is a direct consequence of the algorithm design: given the same input stream and the same $k$, the algorithm always makes the same decisions about which items to track and replace.
 
 \subsection{Computational Performance}
 
 Table~\ref{tab:performance} summarizes the runtime and memory usage for each algorithm configuration.
 
 \begin{table}[htbp]
-    \centering
-    \caption{Computational Performance Comparison}
-    \label{tab:performance}
-    \begin{tabular}{lccc}
-        \toprule
-        \textbf{Algorithm} & \textbf{Runtime (ms)} & \textbf{Peak Mem. (MB)} & \textbf{Curr. Mem. (MB)} \\
-        \midrule
-        Probability ($p=1/8$) & 3.4 & 0.37 & 0.008 \\
-        Space-Saving $k=5$ & 15.1 & 0.37 & 0.004 \\
-        Space-Saving $k=10$ & 12.2 & 0.37 & 0.004 \\
-        Space-Saving $k=15$ & 11.6 & 0.37 & 0.005 \\
-        Space-Saving $k=20$ & 10.8 & 0.37 & 0.005 \\
-        \bottomrule
-    \end{tabular}
+  \centering
+  \caption{Computational Performance Comparison}
+  \label{tab:performance}
+  \begin{tabular}{lcccc}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{Memory (MB)}} \\
+    \cmidrule(lr){3-4}
+    \textbf{Algorithm} & \textbf{Runtime (ms)} & \textbf{Peak} & \textbf{Current} \\
+    \midrule
+    Probability ($p=1/8$) & 3.4  & 0.37256 & 0.008 \\
+    Space-Saving $k=5$    & 15.1 & 0.36675 & 0.004 \\
+    Space-Saving $k=10$   & 12.2 & 0.36743 & 0.004 \\
+    Space-Saving $k=15$   & 11.6 & 0.36861 & 0.005 \\
+    Space-Saving $k=20$   & 10.8 & 0.36877 & 0.005 \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/performance_runtime.pdf}
-    \caption{Runtime comparison across algorithms. The probabilistic counter is approximately 3-4 times faster than Space-Saving variants.}
-    \label{fig:performance-runtime}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/performance_runtime.pdf}
+  \caption{Runtime comparison across algorithms. The probabilistic counter is approximately 3-4 times faster than Space-Saving variants.}
+  \label{fig:performance-runtime}
 \end{figure}
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/performance_memory.pdf}
-    \caption{Memory usage comparison. All algorithms show similar peak memory consumption of approximately 0.37 MB.}
-    \label{fig:performance-memory}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/performance_memory.pdf}
+  \caption{Memory usage comparison. All algorithms show similar peak memory consumption of approximately 0.37 MB.}
+  \label{fig:performance-memory}
 \end{figure}
 
 Key observations:
 
 \textbf{Runtime}: The probabilistic counter is significantly faster (3.4 ms) than the Space-Saving algorithm (10.8--15.1 ms). This is primarily because:
 \begin{itemize}
-    \item The probabilistic counter only performs updates with probability $p = 1/8$
-    \item Space-Saving requires finding the minimum counter for each replacement operation
+  \item The probabilistic counter only performs updates with probability $p = 1/8$
+  \item Space-Saving requires finding the minimum counter for each replacement operation
 \end{itemize}
 
 Interestingly, Space-Saving runtime \textit{decreases} slightly as $k$ increases. This counterintuitive result can be explained by reduced replacement operations: with more counters, items are more likely to already be tracked, avoiding the costly minimum-finding operation.
 
-\textbf{Memory}: All algorithms show nearly identical peak memory usage of approximately 0.37 MB. This is because:
-\begin{itemize}
-    \item The dataset has only about 100 distinct release years
-    \item All methods use hash tables for storage
-    \item The overhead is dominated by Python object allocation rather than algorithmic differences
-\end{itemize}
+\textbf{Memory}: All algorithms show nearly identical peak memory usage of approximately 0.37 MB. However, the current memory usage is a bit lower for the space-saving counter, indicating that it is more memory-efficient.
 
 For larger datasets with higher cardinality, we would expect Space-Saving to show significant memory advantages due to its fixed $k$ counter limit.
 
@@ -188,17 +181,17 @@ For larger datasets with higher cardinality, we would expect Space-Saving to sho
 Figure~\ref{fig:error-cdf} shows the cumulative distribution function (CDF) of relative errors for each algorithm. This visualization reveals how errors are distributed across items.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/error_cdf_relative.pdf}
-    \caption{Cumulative distribution of relative errors. The probabilistic counter shows a steeper CDF, indicating more consistent errors across items.}
-    \label{fig:error-cdf}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/error_cdf_relative.pdf}
+  \caption{Cumulative distribution of relative errors. The probabilistic counter shows a steeper CDF, indicating more consistent errors across items.}
+  \label{fig:error-cdf}
 \end{figure}
 
 The CDF reveals that:
 \begin{itemize}
-    \item For the probabilistic counter, approximately 80\% of items have relative error below 1.0
-    \item For Space-Saving, a smaller fraction of tracked items have low error, but many items have zero error (exact counts for top items)
-    \item Space-Saving with larger $k$ shows improvement in the tail of the distribution
+  \item For the probabilistic counter, approximately 80\% of items have relative error below 1.0
+  \item For Space-Saving, a smaller fraction of tracked items have low error, but many items have zero error (exact counts for top items)
+  \item Space-Saving with larger $k$ shows improvement in the tail of the distribution
 \end{itemize}
 
 \subsection{Overall Comparison}
@@ -206,16 +199,16 @@ The CDF reveals that:
 Figure~\ref{fig:heatmap} provides a comprehensive view of algorithm performance across multiple metrics using a normalized heatmap.
 
 \begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\columnwidth]{../plots/comparison_heatmap.pdf}
-    \caption{Normalized comparison heatmap across all metrics. Lower values (darker) indicate better performance for error metrics; interpretation varies for other metrics.}
-    \label{fig:heatmap}
+  \centering
+  \includegraphics[width=\columnwidth]{../plots/comparison_heatmap.pdf}
+  \caption{Normalized comparison heatmap across all metrics. Lower values (darker) indicate better performance for error metrics; interpretation varies for other metrics.}
+  \label{fig:heatmap}
 \end{figure}
 
 The heatmap reveals the multi-dimensional trade-offs:
 \begin{itemize}
-    \item No single algorithm dominates across all metrics
-    \item The probabilistic counter excels at individual count accuracy
-    \item Space-Saving with $k=15$ offers the best balance for top-$k$ identification
-    \item Runtime and memory show relatively small variation across methods
+  \item No single algorithm dominates across all metrics
+  \item The probabilistic counter excels at individual count accuracy
+  \item Space-Saving with $k=15$ offers the best balance for top-$k$ identification
+  \item Runtime and memory show relatively small variation across methods
 \end{itemize}

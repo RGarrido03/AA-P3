@@ -97,29 +97,7 @@ Write a concise abstract covering:
 
 ### 6. Experimental Results ([`chapters/results.tex`](docs/chapters/results.tex))
 
-**Tables to generate from benchmark data:**| Algorithm | Mean Abs Error | Max Abs Error | Mean Rel Error | Runtime (ms) | Memory (MB) |
-
-|-----------|---------------|---------------|----------------|--------------|-------------|
-
-| Probability | 15.53 | 185 | 0.51 | 3.4 | 0.37 |
-
-| Space-Saving k=5 | 144.6 | 1853 | 2.32 | 15.1 | 0.37 |
-
-| Space-Saving k=10 | 100.1 | 848 | 2.16 | 12.2 | 0.37 |
-
-| Space-Saving k=15 | 70.0 | 485 | 1.69 | 11.6 | 0.37 |
-
-| Space-Saving k=20 | 51.5 | 303 | 1.49 | 10.8 | 0.37 |**Top-K Precision/Recall Table:**| k | Precision | Recall |
-
-|---|-----------|--------|
-
-| 5 | 0.40 | 0.40 |
-
-| 10 | 0.50 | 0.50 |
-
-| 15 | 0.67 | 0.67 |
-
-| 20 | 0.60 | 0.60 |**Plots to include (select most informative):**
+**Tables to generate from benchmark data:**| Algorithm | Mean Abs Error | Max Abs Error | Mean Rel Error | Runtime (ms) | Memory (MB) ||-----------|---------------|---------------|----------------|--------------|-------------|| Probability | 15.53 | 185 | 0.51 | 3.4 | 0.37 || Space-Saving k=5 | 144.6 | 1853 | 2.32 | 15.1 | 0.37 || Space-Saving k=10 | 100.1 | 848 | 2.16 | 12.2 | 0.37 || Space-Saving k=15 | 70.0 | 485 | 1.69 | 11.6 | 0.37 || Space-Saving k=20 | 51.5 | 303 | 1.49 | 10.8 | 0.37 |**Top-K Precision/Recall Table:**| k | Precision | Recall ||---|-----------|--------|| 5 | 0.40 | 0.40 || 10 | 0.50 | 0.50 || 15 | 0.67 | 0.67 || 20 | 0.60 | 0.60 |**Plots to include (select most informative):**
 
 - `error_statistics.pdf` - Overall error comparison
 - `topk_precision_recall_vs_k.pdf` - Space-Saving effectiveness
@@ -180,26 +158,4 @@ Add citations for:
 
 ## Files to Modify
 
-| File | Action |
-
-|------|--------|
-
-| [`docs/main.tex`](docs/main.tex) | Update abstract, keywords |
-
-| [`docs/chapters/introduction.tex`](docs/chapters/introduction.tex) | Write full introduction |
-
-| [`docs/chapters/problem.tex`](docs/chapters/problem.tex) | Define problem and dataset |
-
-| [`docs/chapters/algorithms/exact.tex`](docs/chapters/algorithms/exact.tex) | Describe exact counter |
-
-| [`docs/chapters/algorithms/probabilistic.tex`](docs/chapters/algorithms/probabilistic.tex) | Describe prob counter with pseudocode |
-
-| [`docs/chapters/algorithms/space-saving.tex`](docs/chapters/algorithms/space-saving.tex) | Describe algorithm with pseudocode |
-
-| [`docs/chapters/methodology.tex`](docs/chapters/methodology.tex) | Experimental setup |
-
-| [`docs/chapters/results.tex`](docs/chapters/results.tex) | Tables, figures, data presentation |
-
-| [`docs/chapters/discussion.tex`](docs/chapters/discussion.tex) | Analysis and interpretation |
-
-| [`docs/chapters/conclusion.tex`](docs/chapters/conclusion.tex) | Summary and future work |
+| File | Action ||------|--------|| [`docs/main.tex`](docs/main.tex) | Update abstract, keywords || [`docs/chapters/introduction.tex`](docs/chapters/introduction.tex) | Write full introduction || [`docs/chapters/problem.tex`](docs/chapters/problem.tex) | Define problem and dataset || [`docs/chapters/algorithms/exact.tex`](docs/chapters/algorithms/exact.tex) | Describe exact counter || [`docs/chapters/algorithms/probabilistic.tex`](docs/chapters/algorithms/probabilistic.tex) | Describe prob counter with pseudocode || [`docs/chapters/algorithms/space-saving.tex`](docs/chapters/algorithms/space-saving.tex) | Describe algorithm with pseudocode || [`docs/chapters/methodology.tex`](docs/chapters/methodology.tex) | Experimental setup || [`docs/chapters/results.tex`](docs/chapters/results.tex) | Tables, figures, data presentation || [`docs/chapters/discussion.tex`](docs/chapters/discussion.tex) | Analysis and interpretation |
