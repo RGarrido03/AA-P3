@@ -1,60 +1,38 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-This paper presented a comprehensive empirical comparison of three counting algorithms for frequent item identification: exact counters, fixed probability counters ($p = 1/8$), and the Space-Saving algorithm. Using the Amazon Prime Movies and TV Shows dataset with 9,668 release year entries, we evaluated these approaches across accuracy, computational efficiency, and practical utility dimensions.
+This report presented a comprehensive empirical comparison of three counting algorithms for frequent item identification: exact counters, fixed probability counters ($p = 1/8$), and the Space-Saving algorithm. Using the Amazon Prime Movies and TV Shows dataset with 9,668 release year entries, we evaluated these approaches across accuracy, computational efficiency, and practical utility dimensions.
 
 \subsection{Summary of Findings}
 
-Our experimental analysis revealed several key insights:
+Our experimental analysis revealed several key insights.
 
-\textbf{Probabilistic Counter Performance}: The fixed probability counter achieved a mean relative error of approximately 51\% with mean absolute error of 15.53. While this may seem substantial, the estimates remain unbiased and consistent across the range of item frequencies. The algorithm demonstrated significant computational efficiency, completing in 3.4 ms---approximately 3-4 times faster than Space-Saving variants. The inherent variance across different random seeds (12.52 to 18.14 mean absolute error) reflects the stochastic nature of the approach.
+Regarding the probabilistic counter, it achieved a mean relative error of approximately 51\% with mean absolute error of 15.53. While this may seem substantial, the estimates remain unbiased and consistent across the range of item frequencies. The algorithm demonstrated significant computational efficiency, completing in 3.4 ms---approximately 3-4 times faster than Space-Saving variants. The inherent variance across different random seeds (12.52 to 18.14 mean absolute error) reflects the stochastic nature of the approach.
 
-\textbf{Space-Saving Algorithm Characteristics}: The Space-Saving algorithm exhibited entirely deterministic behavior, producing identical results across all 10 iterations for each $k$ value. This property, while theoretically expected, has important practical implications for reproducibility and system design. Error metrics decreased inversely with $k$, with mean absolute errors ranging from 144.6 ($k=5$) to 51.5 ($k=20$). For top-$k$ identification, precision and recall peaked at 0.67 for $k=15$, demonstrating that optimal parameter selection depends on dataset characteristics.
+When it comes to the Space-Saving algorithm, it exhibited entirely deterministic behavior, producing identical results across all 10 iterations for each $k$ value. This property, while theoretically expected, has important practical implications for reproducibility and system design. Error metrics decreased inversely with $k$, with mean absolute errors ranging from 144.6 ($k=5$) to 51.5 ($k=20$). For top-$k$ identification, precision and recall peaked at 0.67 for $k=15$, demonstrating that optimal parameter selection depends on dataset characteristics.
 
-\textbf{Memory and Efficiency}: All algorithms showed similar peak memory usage of approximately 0.37 MB, attributable to the low cardinality of the release year attribute. For higher-cardinality datasets, Space-Saving would demonstrate its memory advantage through bounded counter counts. Runtime comparisons favored the probabilistic counter, though Space-Saving variants remained practical at 10.8-15.1 ms.
+All algorithms showed similar peak memory usage of approximately 0.37 MB, attributable to the low cardinality of the release year attribute, although the space-saving counter is more memory-efficient. For higher-cardinality datasets, Space-Saving would demonstrate its memory advantage through bounded counter counts. Runtime comparisons favored the probabilistic counter, though Space-Saving variants remained practical at 10.8-15.1 ms.
 
 \subsection{Practical Recommendations}
 
-Based on our findings, we offer the following recommendations for practitioners:
+Based on these findings, one should consider the following recommendations:
 
 \begin{enumerate}
-    \item \textbf{For general frequency estimation}: Use the probabilistic counter when approximate counts for all items are needed and some variance is acceptable. Its speed advantage and lower per-item error make it suitable for applications like load estimation and resource allocation.
-    
-    \item \textbf{For top-$k$ identification}: Use the Space-Saving algorithm when the goal is identifying the most frequent items. Its deterministic nature and guaranteed error bounds make it ideal for applications like trending topic detection, popular product identification, and network anomaly detection.
-    
-    \item \textbf{For parameter selection}: When using Space-Saving, start with $k$ approximately 1.5 times the desired number of top items and adjust based on precision/recall if validation data is available. Avoid both under-provisioning (missing true top items) and over-provisioning (including false positives).
-    
-    \item \textbf{For reproducibility requirements}: Strongly prefer Space-Saving when results must be reproducible without fixing random seeds, such as in audit-critical applications or regulatory compliance scenarios.
+  \item For general frequency estimation, use the probabilistic counter when approximate counts for all items are needed and some variance is acceptable. Its speed advantage and lower per-item error make it suitable for applications like load estimation and resource allocation.
+
+  \item For top-$k$ identification, use the Space-Saving algorithm when the goal is identifying the most frequent items. Its deterministic nature and guaranteed error bounds make it ideal for applications like trending topic detection, popular product identification, and network anomaly detection.
+
+  \item For parameter selection, when using Space-Saving, start with $k$ approximately 1.5 times the desired number of top items and adjust based on precision/recall if validation data is available. Avoid both under-provisioning (missing true top items) and over-provisioning (including false positives).
+
+  \item For reproducibility requirements, strongly prefer Space-Saving when results must be reproducible without fixing random seeds, such as in audit-critical applications or regulatory compliance scenarios.
 \end{enumerate}
 
-\subsection{Contributions}
-
-This work contributes to the understanding of counting algorithms through:
-\begin{itemize}
-    \item Detailed empirical validation of theoretical error bounds for the Space-Saving algorithm
-    \item Documentation of the deterministic behavior of Space-Saving versus stochastic variation in probabilistic counting
-    \item Analysis of non-monotonic precision/recall behavior in Space-Saving as $k$ varies
-    \item Practical guidelines for algorithm selection based on application requirements
-\end{itemize}
+However, the choice between exact, probabilistic, and Space-Saving counting algorithms fundamentally depends on application requirements. No single algorithm dominates across all metrics, as each offers distinct trade-offs between accuracy, memory, computational efficiency, and reproducibility. Understanding these trade-offs enables informed algorithm selection for specific use cases.
 
 \subsection{Future Work}
 
 Several directions merit further investigation:
 
-\textbf{Scalability Analysis}: Extending experiments to datasets with higher cardinality (millions of distinct items) would better reveal memory advantages of bounded-space algorithms and stress-test implementation efficiency.
+For example, extending experiments to datasets with higher cardinality (millions of distinct items) would better reveal memory advantages of bounded-space algorithms and stress-test implementation efficiency, while systematically exploring the $p$ parameter space for probabilistic counters could identify optimal probability values for different accuracy-efficiency trade-offs.
 
-\textbf{Alternative Probability Values}: Systematically exploring the $p$ parameter space for probabilistic counters could identify optimal probability values for different accuracy-efficiency trade-offs.
-
-\textbf{Hybrid Approaches}: Combining probabilistic and sketch-based techniques might offer better accuracy-memory trade-offs than either approach alone.
-
-\textbf{Streaming Scenarios}: Evaluating performance under true streaming conditions with concept drift (changing frequency distributions over time) would reveal algorithm robustness in dynamic environments.
-
-\textbf{Advanced Space-Saving Variants}: Implementing and comparing optimized variants such as the Stream-Summary data structure~\cite{metwally2005efficient} could demonstrate achievable performance improvements.
-
-\textbf{Other Sketch Algorithms}: Comparing with Count-Min Sketch~\cite{cormode2005countmin} and other frequency estimation algorithms would provide a more complete landscape of available techniques.
-
-\subsection{Concluding Remarks}
-
-The choice between exact, probabilistic, and Space-Saving counting algorithms fundamentally depends on application requirements. No single algorithm dominates across all metrics---each offers distinct trade-offs between accuracy, memory, computational efficiency, and reproducibility. Understanding these trade-offs, as illuminated by our experimental analysis, enables informed algorithm selection for specific use cases.
-
-As data volumes continue to grow and real-time processing becomes increasingly critical, approximate counting techniques will play an essential role in making frequency analysis tractable. The algorithms studied here represent foundational approaches that underpin modern data stream processing systems, and their proper application can significantly impact system performance and result quality.
+Combining probabilistic and sketch-based techniques might offer better accuracy-memory trade-offs than either approach alone, and implementing and comparing optimized variants such as the Stream-Summary data structure~\cite{metwally2005efficient} could demonstrate achievable performance improvements.

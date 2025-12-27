@@ -16,7 +16,4 @@ M.~Charikar, K.~Chen, and M.~Farach-Colton, ``Finding frequent items in data str
 S.~Bansal, ``Amazon prime movies and tv shows.'' \url{https://www.kaggle.com/datasets/shivamb/amazon-prime-movies-and-tv-shows}, 2021.
 \newblock Kaggle Dataset.
 
-\bibitem{cormode2005countmin}
-G.~Cormode and S.~Muthukrishnan, ``An improved data stream summary: the count-min sketch and its applications,'' {\em Journal of Algorithms}, vol.~55, no.~1, pp.~58--75, 2005.
-
 \end{thebibliography}

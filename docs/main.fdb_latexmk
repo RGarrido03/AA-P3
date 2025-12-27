@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1766763130.46508 "main.aux" "main.bbl" "main" 1766763154.09123 0
+["bibtex main"] 1766799329.2371 "main.aux" "main.bbl" "main" 1766799330.41063 0
   "./references.bib" 1766399925.19549 3523 330d7ab836dfc58b00fe73151852753d ""
   "/opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/bibtex/bst/base/ieeetr.bst" 1741388039 18361 1a00e58565e7f19bf2b3e1bfb82254ae ""
-  "main.aux" 1766763153.91249 17904 c7e83aeb88fdc5665a91a9c4248f060c "lualatex"
+  "main.aux" 1766799330.22893 16954 2e28fa99385e14170227637040dc8c99 "lualatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["lualatex"] 1766763152.98863 "/Users/ruben/AA-Project-3/docs/main.tex" "main.pdf" "main" 1766763154.09138 0
+["lualatex"] 1766799329.2965 "/Users/ruben/AA-Project-3/docs/main.tex" "main.pdf" "main" 1766799330.41077 0
   "../plots/comparison_heatmap.pdf" 1766366899.31994 51475 1787d1b3dd87169b761983c2c2af65a6 ""
   "../plots/error_cdf_relative.pdf" 1766366898.89808 15860 db549e93c8122e9803741854191d09e5 ""
   "../plots/error_statistics.pdf" 1766366898.24936 15698 206a39e80062b332354f857b5edcfd67 ""
@@ -285,15 +285,15 @@
   "chapters/algorithms/exact.tex" 1766533030.41522 3446 d1fd786ff35d63de43a199702ff6e37b ""
   "chapters/algorithms/probabilistic.tex" 1766753346.70727 5249 00e6e9062546d56ddd986d5c98727e16 ""
   "chapters/algorithms/space-saving.tex" 1766754425.82398 6721 f63ce6eec58a125d99c01f2169d76bcd ""
-  "chapters/conclusion.tex" 1766399906.48182 6088 e93e3908f69180daf6735752ada5ca01 ""
-  "chapters/discussion.tex" 1766763152.52912 9918 ec5380ec422fb338ae3b6071f41cb7fe ""
+  "chapters/conclusion.tex" 1766799327.9104 4460 e22636b08ec5985544105b9c513cd219 ""
+  "chapters/discussion.tex" 1766798514.50482 9121 47dd3b4114cbeffb9d6abbc25c75974d ""
   "chapters/introduction.tex" 1766519628.95959 3561 ef2ebdb53ceace41de5bd2d48d1eb2cd ""
   "chapters/methodology.tex" 1766755242.18929 5059 84611db4f6eadd39e8cc53aa42cda7b2 ""
   "chapters/problem.tex" 1766519739.94907 5360 5d542f0fa88fd20a79e539432fe36b9b ""
   "chapters/results.tex" 1766757231.9613 10165 9a1ff766ef34c18f5f100c22bcd098fb ""
-  "main.aux" 1766763153.91249 17904 c7e83aeb88fdc5665a91a9c4248f060c "lualatex"
-  "main.bbl" 1766763130.52309 1157 adb57a2f0327fecc42ba0e93d6184d92 "bibtex main"
-  "main.out" 1766763153.91392 12412 7cd1d4c21c07badac324830aca2a6c64 "lualatex"
+  "main.aux" 1766799330.22893 16954 2e28fa99385e14170227637040dc8c99 "lualatex"
+  "main.bbl" 1766799329.29328 950 5ef391d75b4cddba7923d52a2e76343a "bibtex main"
+  "main.out" 1766799330.23038 11300 73d9c3fc4d946ce37e1cdd896b681f63 "lualatex"
   "main.tex" 1766399638.14332 3158 53200aef19fc11411f57fa5c4ab1e4f4 ""
   (generated)
   "main.aux"
