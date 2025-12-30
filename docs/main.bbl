@@ -12,6 +12,9 @@ R.~Morris, ``Counting large numbers of events in small registers,'' {\em Communi
 \bibitem{charikar2002finding}
 M.~Charikar, K.~Chen, and M.~Farach-Colton, ``Finding frequent items in data streams,'' pp.~693--703, 2002.
 
+\bibitem{spacesaving}
+F.~Zhao and A.~Metwally, ``Spacesaving: An optimal algorithm for frequency estimation and frequent items in the bounded deletion model,'' 2021.
+
 \bibitem{amazonprime}
 S.~Bansal, ``Amazon prime movies and tv shows.'' \url{https://www.kaggle.com/datasets/shivamb/amazon-prime-movies-and-tv-shows}, 2021.
 \newblock Kaggle Dataset.
